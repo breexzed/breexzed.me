@@ -1,5 +1,6 @@
 ---
 title: Home
+head_title: Breexzed | Server setup, security & documentation for small teams
 description: Infrastructure engineering · Linux, Go, from the kernel up.
 # The greentext: written once here, shown in the home page's whoami?.
 greentext:
@@ -13,20 +14,18 @@ greentext:
   - "infrastructure engineering"
 ---
 
-# Welcome To My Estate
+# Server setup, security & documentation for small teams
+
+[See what you get and what it costs →](/offer/)
 
 ## whoami?
 
 <img class="portrait" src="/assets/portrait.webp" alt="Breexzed portrait" width="132" height="132">
 
 {{greentext}}
-I love Linux, music, and the gym in roughly that order. I'm currently building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I enjoy writing programs that watch the machine run from the inside, and rebuilding the amazing technologies I find on the way.
+I love Linux, music, and the gym, in roughly that order. I'm building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I enjoy writing programs that watch the machine run from the inside, and rebuilding the technologies I find along the way. I also [set up, secure and document Linux servers for small teams](/offer/), and I write about it from real servers I run.
 
-I'm also fascinated by the idea of [memetics](https://en.wikipedia.org/wiki/Memetics) (pun intended), and I love geeking out about it with the folks at [ORI](https://openresearchinstitute.org/) & [Ark Industries](https://shaneandersen.com/). I keep a lab for **archaeomemetics**: digging up ideas that have stopped spreading, since a dead meme is the only kind you can study without spreading it again. Some of my writing on this is [here](/writing/hyperbolic-meme-chambers/).
-
-And unlike many where I'm from, as an African I believe Africa will become motherland once again, for every one of us, most especially for you and me.
-
-[More about me, and what I'm interested in →](/about/) · [My Linux setup →](/setup/)
+[Read more about me →](/about/) · [My Linux setup →](/setup/)
 
 ## What I'm Up To Now
 
@@ -64,29 +63,7 @@ Memory and task counters for a systemd service, read from its cgroup.
 
 [code](https://github.com/breexzed/svcstat)
 
-### httpd-go — *Sep 2026* {#httpd-go}
-
-`Go · TCP · HTTP/1.1 (RFC 9112)`
-
-A small HTTP server in Go. Built from raw TCP.
-
-- Parses the request line and headers, with a limit on header size.
-- Reads request bodies using Content-Length.
-- Keep-alive, so each request doesn't open a new TCP connection.
-- Logs the client IP and duration of each request.
-
-[code](https://github.com/breexzed/httpd-go) · [build log](/writing/http-server-from-scratch/)
-
-### wtp (Willingness To Pay) — *Apr 2026 – Oct 2026* {#wtp}
-
-`Python · LLM APIs · GitHub Actions`
-
-Find out whether people would pay, from interview and YouTube transcripts. Built with Claude, for my own process.
-
-- Checks every quote the model returns against the transcript. Across 3 real runs: 41 quotes, 28 exact, 6 near-exact, 7 stitched together, 0 invented.
-- v0.6.2, 90 tests, CI on Python 3.11 and 3.14.
-
-[code](https://github.com/breexzed/WTP-Signal-Extractor)
+[More projects, in detail →](/projects/)
 
 ## Skills
 

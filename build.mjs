@@ -68,7 +68,7 @@ function cardUrl(card) {
   return `${SITE.url}${card}?v=${v}`;
 }
 
-function page({ title, description, body, cls = '', rel = '', type = 'website', card = SITE.card }) {
+function page({ title, headTitle, description, body, cls = '', rel = '', type = 'website', card = SITE.card }) {
   const pageUrl = SITE.url + '/' + (rel ? rel + '/' : '');
   const ogTitle = esc(title === 'Home' ? SITE.name : `${title} · ${SITE.name}`);
   const desc = esc(description || SITE.tagline);
@@ -77,7 +77,7 @@ function page({ title, description, body, cls = '', rel = '', type = 'website', 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${esc(title)} | ${SITE.name}</title>
+    <title>${esc(headTitle || `${title} | ${SITE.name}`)}</title>
     <meta name="description" content="${desc}">
     <link rel="canonical" href="${SITE.canonical}/${rel ? rel + '/' : ''}">
     <link rel="me" href="https://mastodon.social/@breexzed">
@@ -101,12 +101,13 @@ function page({ title, description, body, cls = '', rel = '', type = 'website', 
 <body${cls ? ` class="${cls}"` : ''}>
     <div class="container">
         <header>
-            <h1><a href="/">${SITE.name}</a></h1>
+            <p class="site-name"><a href="/">${SITE.name}</a></p>
             <p class="subtitle">${esc(SITE.subtitle)}</p>
             <nav>
                 <a href="/">Home</a>
                 <a href="/writing/">Writing</a>
                 <a href="/about/">About</a>
+                <a href="/offer/" class="cta">Work with me</a>
             </nav>
         </header>
 
@@ -208,10 +209,10 @@ const vars = {
   writing_list: topLevel.map((p) => `- [${p.data.title}](${url(p)})`).join('\n'),
   greentext: `<div class="greentext">\n${(home.greentext || []).map((l) => `<span>&gt; ${l}</span>`).join('\n')}\n</div>\n`,
 };
-for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup']]) {
+for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects']]) {
   const { data, content } = matter(fs.readFileSync(path.join(CONTENT, file), 'utf8'));
   const md = content.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? `{{${k}}}`);
-  write(rel, page({ title: data.title, description: data.description, body: marked.parse(md), cls: rel || 'home', rel, card: SITE.card }));
+  write(rel, page({ title: data.title, headTitle: data.head_title, description: data.description, body: marked.parse(md), cls: rel || 'home', rel, card: SITE.card }));
 }
 
 // /portfolio/ was its own page until 2026-11-13; now it forwards to the home page's work section,
@@ -221,11 +222,11 @@ fs.mkdirSync(path.join(OUT, 'portfolio'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'portfolio', 'index.html'), withBase(`<!doctype html>
 <meta charset="utf-8">
 <title>Moved to the home page</title>
-<link rel="canonical" href="${SITE.url}/#work">
+<link rel="canonical" href="${SITE.url}/projects/">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=${BASE}/#work">
-<script>location.replace('${BASE}/' + (location.hash || '#work'))</script>
-<p>The portfolio is now part of the <a href="/#work">home page</a>.</p>
+<meta http-equiv="refresh" content="0; url=${BASE}/projects/">
+<script>location.replace('${BASE}/projects/' + location.hash)</script>
+<p>The portfolio is now the <a href="/projects/">projects page</a>.</p>
 `));
 
 // 404 for static hosts (GitHub Pages / Vercel both pick up 404.html)
@@ -235,7 +236,7 @@ fs.writeFileSync(path.join(OUT, '404.html'), withBase(versionAssets(page({
 }))));
 
 // --- discovery files: sitemap, robots, llms ------------------------------
-const pages = ['', 'writing', 'about', 'setup', ...posts.map((p) => `writing/${p.slug}`)];
+const pages = ['', 'offer', 'projects', 'writing', 'about', 'setup', ...posts.map((p) => `writing/${p.slug}`)];
 const lastmod = (rel) => {
   const p = posts.find((x) => `writing/${x.slug}` === rel);
   return p?.date || topLevel.map((x) => x.date).sort().at(-1);
@@ -260,6 +261,8 @@ ${topLevel.flatMap((p) => [postLine(p), ...childrenOf(p).map((k) => '  ' + postL
 ## Pages
 
 - [Home](${SITE.url}/): who I am, what I'm doing now, work (with evidence), skills, latest writing, contact
+- [Work with me](${SITE.url}/offer/): Linux server setup, hardening and documentation for small teams: steps, prices, contact
+- [Projects](${SITE.url}/projects/): everything I've built, with code and details
 - [About](${SITE.url}/about/): whoami
 - [Full text of all posts](${SITE.url}/llms-full.txt)
 `);
@@ -282,8 +285,11 @@ for (const [src, dest] of redirects) {
   if (!exists(dest)) problems.push(`vercel.json: ${src} -> ${dest}, which is not in dist/`);
 }
 const builtHome = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
-for (const id of ['work', 'pulsed', 'svcstat', 'httpd-go', 'wtp', 'notable-things-i-ve-done'])
+for (const id of ['work', 'pulsed', 'svcstat', 'notable-things-i-ve-done'])
   if (!builtHome.includes(`id="${id}"`)) problems.push(`index.md: old links point at #${id}, but no heading has that id`);
+const builtProjects = fs.readFileSync(path.join(OUT, 'projects', 'index.html'), 'utf8');
+for (const id of ['pulsed', 'svcstat', 'httpd-go', 'wtp'])
+  if (!builtProjects.includes(`id="${id}"`)) problems.push(`projects.md: old /portfolio/#${id} links forward here, but no heading has that id`);
 if (problems.length) { console.error('build check failed:\n  ' + problems.join('\n  ')); process.exit(1); }
 
 console.log(`built ${posts.length} writing pages + archive + home/about/portfolio-forward/404 + sitemap/robots/llms -> ${path.relative(process.cwd(), OUT) || OUT}; ${redirects.size} redirects checked`);
