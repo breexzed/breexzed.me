@@ -14,6 +14,12 @@ Breexzed is currently on a [3-month open source software grant](/#notable-things
 
 Interested in: Linux, eBPF, Go, containers, cloud, kernel-native infrastructure, memetics, decentralized and resilient communication, federated knowledge and collective intelligence, AI and human–machine coordination, software archaeology, electronics, writing, and the philosophy of self-knowledge.
 
+> I'm also fascinated by the idea of [memetics](https://en.wikipedia.org/wiki/Memetics) (pun intended), and I love geeking out about it with the folks at [ORI](https://openresearchinstitute.org/) & [Ark Industries](https://shaneandersen.com/). I keep a lab for **archaeomemetics**: digging up ideas that have stopped spreading, since a dead meme is the only kind you can study without spreading it again. Some of my writing on this is [here](/writing/hyperbolic-meme-chambers/).
+>
+> And unlike many where I'm from, as an African I believe Africa will become motherland once again, for every one of us, most especially for you and me.
+>
+> — *Breexzed*
+
 ---
 
 Trapped within constraints that suffocate being and becoming, i untie myself from the shackles bound on me, through the dispersion of my soul and the traces i leave of having existed, homage to the one in me who knows nothing, but wants to learn.
