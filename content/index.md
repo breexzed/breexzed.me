@@ -14,11 +14,7 @@ greentext:
   - "infrastructure engineering"
 ---
 
-# Server setup, security & documentation for small teams
-
-[See what you get and what it costs →](/offer/)
-
-## whoami?
+# whoami?
 
 <img class="portrait" src="/assets/portrait.webp" alt="Breexzed portrait" width="132" height="132">
 
