@@ -59,6 +59,20 @@ const CSS = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8')
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+// Structured data (schema.org JSON-LD): who the site is about, and what each post is.
+const PERSON = {
+  '@type': 'Person',
+  '@id': `${SITE.canonical}/#person`,
+  name: SITE.name,
+  url: `${SITE.canonical}/`,
+  image: `${SITE.canonical}/assets/portrait.webp`,
+  jobTitle: 'Infrastructure engineer',
+  description: SITE.tagline,
+  knowsAbout: ['Linux', 'Go', 'Linux server hardening', 'systemd', 'cgroups', 'SSH', 'Infrastructure engineering'],
+  sameAs: ['https://github.com/breexzed', 'https://x.com/breexzed_', 'https://mastodon.social/@breexzed', 'https://codeberg.org/Breexzed'],
+};
+const ld = (graph) => ({ '@context': 'https://schema.org', '@graph': graph });
+
 // Card URL carries a short content hash: previewers (Discord, X) cache by URL, so a
 // re-rendered card gets a new URL and is fetched fresh instead of serving the stale one.
 function cardUrl(card) {
@@ -68,7 +82,7 @@ function cardUrl(card) {
   return `${SITE.url}${card}?v=${v}`;
 }
 
-function page({ title, headTitle, description, body, cls = '', rel = '', type = 'website', card = SITE.card }) {
+function page({ title, headTitle, description, body, cls = '', rel = '', type = 'website', card = SITE.card, published = '', jsonld = null }) {
   const pageUrl = SITE.url + '/' + (rel ? rel + '/' : '');
   const ogTitle = esc(title === 'Home' ? SITE.name : `${title} · ${SITE.name}`);
   const desc = esc(description || SITE.tagline);
@@ -91,9 +105,10 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="${SITE.name}: ${esc(SITE.tagline)}">
-    <meta name="twitter:card" content="summary_large_image">
+    ${published ? `<meta property="article:published_time" content="${published}">\n    <meta property="article:author" content="${SITE.canonical}/">\n    ` : ''}<meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@breexzed_">
-    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="alternate" type="application/atom+xml" title="${SITE.name}" href="/feed.xml">
+    <link rel="icon" type="image/png" href="/favicon.png">${jsonld ? `\n    <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
     <link rel="preload" href="/fonts/departure-mono/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/ibm-plex/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
     <style>${CSS}</style>
@@ -118,7 +133,7 @@ ${body}
         <footer>
             <hr>
             <p>Signed: <strong>${SITE.name}</strong></p>
-            <p><small>Source: <a href="https://github.com/breexzed/breexzed.me">github.com/breexzed/breexzed.me</a></small></p>
+            <p><small>Source: <a href="https://github.com/breexzed/breexzed.me">github.com/breexzed/breexzed.me</a> · <a href="/feed.xml">Feed</a></small></p>
         </footer>
     </div>
 </body>
@@ -188,13 +203,22 @@ for (const p of posts) {
   if (p.data.visual) md += `![${p.data.title}](${p.data.visual})\n\n`;
   md += p.content.trim() + '\n';
   if (kids.length) md += `\n## Stages\n\n${listMd(kids)}\n`;
-  write(`writing/${p.slug}`, page({ title: p.data.title, description: p.data.excerpt || summarize(p.content), body: marked.parse(md), rel: `writing/${p.slug}`, type: 'article', card: `/assets/og/writing/${p.slug}.png` }));
+  const description = p.data.excerpt || summarize(p.content);
+  const postUrl = `${SITE.canonical}${url(p)}`;
+  write(`writing/${p.slug}`, page({
+    title: p.data.title, description, body: marked.parse(md), rel: `writing/${p.slug}`, type: 'article',
+    card: `/assets/og/writing/${p.slug}.png`, published: p.date,
+    jsonld: ld([{ '@type': 'BlogPosting', '@id': `${postUrl}#post`, headline: p.data.title, description, url: postUrl,
+      mainEntityOfPage: postUrl, datePublished: p.date, dateModified: p.data.updated ? String(p.data.updated) : p.date,
+      keywords: (p.data.tags || []).join(', ') || undefined, author: { '@id': PERSON['@id'] } }, PERSON]),
+  }));
 }
 
 // archive
 write('writing', page({
   rel: 'writing',
   title: 'Writing',
+  description: `Every post by ${SITE.name}, newest first: Linux, Go, infrastructure, and what I learn building them.`,
   body: marked.parse(`# Writing\n\n${topLevel.map((p) => {
     const kids = childrenOf(p);
     return postItem(p) + (kids.length ? '\n' + kids.map((k) => '  ' + postItem(k)).join('\n') : '');
@@ -212,7 +236,10 @@ const vars = {
 for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects']]) {
   const { data, content } = matter(fs.readFileSync(path.join(CONTENT, file), 'utf8'));
   const md = content.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? `{{${k}}}`);
-  write(rel, page({ title: data.title, headTitle: data.head_title, description: data.description, body: marked.parse(md), cls: rel || 'home', rel, card: SITE.card }));
+  const jsonld = rel === '' ? ld([{ '@type': 'WebSite', '@id': `${SITE.canonical}/#site`, url: `${SITE.canonical}/`, name: SITE.name, description: SITE.tagline, publisher: { '@id': PERSON['@id'] } }, PERSON])
+    : rel === 'about' ? ld([{ '@type': 'ProfilePage', url: `${SITE.canonical}/about/`, mainEntity: { '@id': PERSON['@id'] } }, PERSON])
+    : null;
+  write(rel, page({ title: data.title, headTitle: data.head_title, description: data.description || summarize(content), body: marked.parse(md), cls: rel || 'home', rel, card: SITE.card, jsonld }));
 }
 
 // /portfolio/ was its own page until 2026-11-13; now it forwards to the home page's work section,
@@ -234,6 +261,39 @@ fs.writeFileSync(path.join(OUT, '404.html'), withBase(versionAssets(page({
   title: 'Not found',
   body: marked.parse('# 404\n\nYou found an unmade room. This page has not taken shape yet.\n\n[Return home](/)\n'),
 }))));
+
+// --- feed: Atom 1.0 at /feed.xml (spec and traps: notes/rss/README.md) ----
+// ids are the absolute post URLs and must never change, or readers show every post as new.
+const xml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
+const stamp = (d) => `${d}T00:00:00Z`;
+const feedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.data.title.localeCompare(b.data.title));
+const feedHtml = (p) => {
+  let md = p.data.visual ? `![${p.data.title}](${p.data.visual})\n\n` : '';
+  return marked.parse(md + p.content.trim())
+    .replace(/<a class="hx"[^>]*>.*?<\/a> /g, '')                       // no literal "##" in readers
+    .replace(/(href|src)="\/(?!\/)/g, `$1="${SITE.canonical}/`);          // readers have no base URL
+};
+fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>${xml(SITE.name)}</title>
+  <subtitle>${xml(SITE.tagline)}</subtitle>
+  <id>${SITE.canonical}/</id>
+  <link rel="self" type="application/atom+xml" href="${SITE.canonical}/feed.xml"/>
+  <link rel="alternate" type="text/html" href="${SITE.canonical}/"/>
+  <updated>${stamp(feedPosts[0]?.date || '1970-01-01')}</updated>
+  <author><name>${xml(SITE.name)}</name><uri>${SITE.canonical}/</uri></author>
+${feedPosts.map((p) => `  <entry>
+    <title>${xml(p.data.title)}</title>
+    <id>${SITE.canonical}${url(p)}</id>
+    <link rel="alternate" type="text/html" href="${SITE.canonical}${url(p)}"/>
+    <published>${stamp(p.date)}</published>
+    <updated>${stamp(p.data.updated ? String(p.data.updated) : p.date)}</updated>
+    <summary>${xml(p.data.excerpt ? summarize(p.data.excerpt) : summarize(p.content))}</summary>
+${(p.data.tags || []).map((t) => `    <category term="${xml(t)}"/>`).join('\n')}
+    <content type="html">${xml(feedHtml(p))}</content>
+  </entry>`).join('\n')}
+</feed>
+`);
 
 // --- discovery files: sitemap, robots, llms ------------------------------
 const pages = ['', 'offer', 'projects', 'writing', 'about', 'setup', ...posts.map((p) => `writing/${p.slug}`)];
@@ -265,6 +325,7 @@ ${topLevel.flatMap((p) => [postLine(p), ...childrenOf(p).map((k) => '  ' + postL
 - [Projects](${SITE.url}/projects/): everything I've built, with code and details
 - [About](${SITE.url}/about/): whoami
 - [Full text of all posts](${SITE.url}/llms-full.txt)
+- [Atom feed](${SITE.url}/feed.xml)
 `);
 fs.writeFileSync(path.join(OUT, 'llms-full.txt'), posts.map((p) =>
   `# ${p.data.title}\n\nURL: ${SITE.url}${url(p)}\nDate: ${p.date}\n\n${p.content.trim()}\n`).join('\n---\n\n'));
@@ -292,4 +353,4 @@ for (const id of ['pulsed', 'svcstat', 'httpd-go', 'wtp'])
   if (!builtProjects.includes(`id="${id}"`)) problems.push(`projects.md: old /portfolio/#${id} links forward here, but no heading has that id`);
 if (problems.length) { console.error('build check failed:\n  ' + problems.join('\n  ')); process.exit(1); }
 
-console.log(`built ${posts.length} writing pages + archive + home/about/portfolio-forward/404 + sitemap/robots/llms -> ${path.relative(process.cwd(), OUT) || OUT}; ${redirects.size} redirects checked`);
+console.log(`built ${posts.length} writing pages + archive + home/about/portfolio-forward/404 + feed/sitemap/robots/llms -> ${path.relative(process.cwd(), OUT) || OUT}; ${redirects.size} redirects checked`);

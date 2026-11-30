@@ -1,13 +1,13 @@
 # breexzed.me
 
-This is my home on the web: my writing, my build logs, and my portfolio. Every page starts as a markdown file in `content/`. A small build step turns those files into a site. Live at [breexzed.me](https://www.breexzed.me), portfolio at [breexzed.me/portfolio](https://www.breexzed.me/portfolio/).
+This is my home on the web: my writing, my build logs, my projects, and the service I offer. Every page starts as a markdown file in `content/`. A small build step turns those files into a site. Live at [breexzed.me](https://www.breexzed.me); projects at [/projects/](https://www.breexzed.me/projects/), offer at [/offer/](https://www.breexzed.me/offer/). `/portfolio/` forwards to `/projects/`, keeping the `#fragment`.
 
 | Path | What it is |
 |---|---|
 | `content/writing/*.md` | Posts, copied from `nodes/`. `parent:` makes a page a child (build-log stages). `date:` = first publish (verified against the old repo's git history and the linked commits). |
-| `content/{index,about,portfolio}.md` | Home, whoami, portfolio. `{{latest_posts}}` / `{{writing_list}}` are filled at build time. |
+| `content/{index,about,setup,offer,projects}.md` | Home, whoami, Linux setup, offer, projects. `head_title:` overrides the `<title>`; `description:` falls back to the first paragraph. `{{latest_posts}}` / `{{writing_list}}` are filled at build time. |
 | `css/style.css` | ~2KB, inlined into every page at build time (no stylesheet request). Reference stylesheet + soft accent, Departure Mono headings, hung `##` permalinks, greentext ramp, portfolio spacing. |
-| `build.mjs` | ~120 lines: markdown -> `dist/**/index.html` with one template. |
+| `build.mjs` | Markdown -> `dist/**/index.html` with one template, plus `feed.xml` (Atom), `sitemap.xml`, `robots.txt`, `llms.txt` and schema.org JSON-LD (Person, WebSite, BlogPosting). Fails the build on a broken redirect or a missing old anchor. |
 | `static/` | Copied into `dist/` as-is: subset font (6KB), `portrait.webp` (2KB), `favicon.png` (0.5KB), roadmap SVG (lazy-loaded). |
 | `assets-src/` | Originals (portrait SVG, full font). Not shipped; regenerate the static versions from these if they change. |
 
