@@ -59,7 +59,7 @@ One change at a time, planned so nothing goes down unexpectedly.
 
 **You get:** a before-and-after list of every change made.
 
-### 1b. Setup (if you don't have a server yet)
+### Setup (replaces steps 1–2 if you don't have a server yet)
 
 - Choose the right provider and size for your budget.
 - Build it secure from the first day, with everything in "Lock-down" included.
@@ -101,16 +101,14 @@ A plain document your team can follow without me:
 | | Time | Foreign clients | Nigerian clients |
 |---|---|---|---|
 | Health check | 1–2 days | $150 | ₦120,000 |
-| Lock-down + manual + handover | 3–5 days per server | $500 | ₦400,000 |
-| Full path (health check through handover) | 1–2 weeks | $600 | ₦480,000 |
-| Setup from scratch | 3–5 days (plus provider costs) | $550 | ₦450,000 |
+| Full path (health check through handover) | 1–2 weeks | $600 (health check included) | ₦480,000 (health check included) |
+| Setup from scratch | 3–5 days (plus provider costs) | $700 | ₦560,000 |
 | Ongoing support | monthly | $120/month | ₦100,000/month |
 
-- The health check fee counts toward the lock-down if you continue.
+- Teams based in Nigeria pay in naira; everyone else pays in USD.
+- Start with the health check alone; if you continue, its fee counts toward the full path.
 - Ongoing support has a defined scope: monthly updates, a backup restore test, a log review, and up to 2 hours of fixes.
 - Prices are per server. Anything bigger is quoted separately.
-
-**First 2–3 clients:** about 40% off, in exchange for a written testimonial and permission to publish a case study.
 
 ## Next step
 

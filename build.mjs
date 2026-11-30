@@ -84,7 +84,7 @@ function cardUrl(card) {
 
 function page({ title, headTitle, description, body, cls = '', rel = '', type = 'website', card = SITE.card, published = '', jsonld = null }) {
   const pageUrl = SITE.url + '/' + (rel ? rel + '/' : '');
-  const ogTitle = esc(title === 'Home' ? SITE.name : `${title} · ${SITE.name}`);
+  const ogTitle = esc(headTitle || (title === 'Home' ? SITE.name : `${title} · ${SITE.name}`));
   const desc = esc(description || SITE.tagline);
   return `<!DOCTYPE html>
 <html lang="en">
