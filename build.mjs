@@ -203,7 +203,9 @@ for (const p of posts) {
   if (p.data.visual) md += `![${p.data.title}](${p.data.visual})\n\n`;
   md += p.content.trim() + '\n';
   if (kids.length) md += `\n## Stages\n\n${listMd(kids)}\n`;
-  const description = p.data.excerpt || summarize(p.content);
+  // Search snippets cut off around 160 chars: a hand-written `description:` wins; otherwise the
+  // excerpt (or first paragraph) is trimmed at a word boundary. The full excerpt stays for on-site use.
+  const description = p.data.description || summarize(p.data.excerpt || p.content);
   const postUrl = `${SITE.canonical}${url(p)}`;
   write(`writing/${p.slug}`, page({
     title: p.data.title, description, body: marked.parse(md), rel: `writing/${p.slug}`, type: 'article',
