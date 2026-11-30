@@ -5,6 +5,17 @@ description: "What I've built, with code. Linux, Go, from the kernel up."
 
 # Projects
 
+### Nooscope, Open Research Institute — *Nov 2026 – present* {#nooscope}
+
+`JavaScript · Node.js · Cloudflare Workers`
+
+A toolkit of instruments to visualize and make sense of how ideas spread. I'm a member of ORI and a contributor to the project.
+
+- **Community Archive collector:** pulls tweets from the last N hours into the project's posts format, attaches replies to the tweets they answer, and reports every skipped tweet with its reason. First real run: 40 tweets, 34 kept, 0 problems.
+- **Bring your own backend:** a small Cloudflare Worker on the free plan that saves datasets and shares them by link. Anyone with the link can view; only the owner's password can save. Tested live with 13,330 posts from the last 24 hours.
+
+[code](https://github.com/Open-Research-Institute/nooscope) · [PR #3](https://github.com/Open-Research-Institute/nooscope/pull/3) · [PR #4](https://github.com/Open-Research-Institute/nooscope/pull/4) · [live](https://openresearchinstitute.org/nooscope/)
+
 ### Pulsed — *Oct 2026 – present* {#pulsed}
 
 `Go · Linux /proc · standard library only`
