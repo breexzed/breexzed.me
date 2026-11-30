@@ -167,7 +167,7 @@ const url = (p) => `/writing/${p.slug}/`;
 const topLevel = posts
   .filter((p) => !p.parent || p.parent === 'root' || !byId.has(p.parent))
   .sort((a, b) => b.date.localeCompare(a.date) || a.data.title.localeCompare(b.data.title));
-const childrenOf = (p) => posts.filter((c) => c.parent === p.id).sort((a, b) => a.slug.localeCompare(b.slug));
+const childrenOf = (p) => posts.filter((c) => p.id && c.parent === p.id).sort((a, b) => a.slug.localeCompare(b.slug));
 
 const postItem = (p) => `- **[${p.data.title}](${url(p)})** — *${p.date}*`;
 const listMd = (ps) => ps.map(postItem).join('\n\n'); // loose list = <li><p>, as in the reference
@@ -179,7 +179,7 @@ copyDir(path.join(ROOT, 'static'), OUT);
 
 // --- writing pages --------------------------------------------------------
 for (const p of posts) {
-  const parent = byId.get(p.parent);
+  const parent = p.parent ? byId.get(p.parent) : undefined;
   const kids = childrenOf(p);
   let md = '';
   if (parent) md += `[← ${parent.data.title}](${url(parent)})\n\n`;
