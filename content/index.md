@@ -19,9 +19,9 @@ greentext:
 <img class="portrait" src="/assets/portrait.webp" alt="Breexzed portrait" width="132" height="132">
 
 {{greentext}}
-I love Linux, music, and the gym, in roughly that order. I'm building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I enjoy writing programs that watch the machine run from the inside, and rebuilding the technologies I find along the way. I also [set up, secure and document Linux servers for small teams](/offer/), and I write about it from real servers I run.
+I'm a self-taught infrastructure engineer with an otherworldly love for computers. I'm building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I enjoy writing programs that watch the machine run from the inside, and rebuilding the technologies I find along the way. I also [set up, secure and document Linux servers for small teams](/offer/), and I write about it from real servers I run. I love music, and lately, the gym. Music is what keeps me in touch with who I truly am. My mind as a reflection of my body is something I take seriously.
 
-[Read more about me →](/about/) · [My Linux setup →](/setup/)
+[Read more about who I am →](/about/)
 
 ## What I'm Up To Now
 
@@ -43,10 +43,10 @@ I love Linux, music, and the gym, in roughly that order. I'm building foundation
 
 `JavaScript · Node.js · Cloudflare Workers`
 
-A toolkit of instruments to visualize and make sense of how ideas spread. I'm a member of ORI and a contributor to the project.
+A toolkit of instruments to visualize and make sense of how ideas spread.
 
-- **Community Archive collector:** pulls tweets from the last N hours into the project's posts format, attaches replies to the tweets they answer, and reports every skipped tweet with its reason. First real run: 40 tweets, 34 kept, 0 problems.
-- **Bring your own backend:** a small Cloudflare Worker on the free plan that saves datasets and shares them by link. Anyone with the link can view; only the owner's password can save. Tested live with 13,330 posts from the last 24 hours.
+- **Community Archive collector:** one command pulls every tweet from the last N hours (or from one account) out of the Community Archive, ready for Nooscope to map. Under the hood: a Node CLI that writes the project's posts format, threads replies onto the tweets they answer, and logs every skipped tweet with its reason. First real run: 40 tweets, 34 kept, 0 problems.
+- **Bring your own backend:** anyone can save a dataset and share it by link, while the site itself stays free and static. Under the hood: a three-route HTTP interface (list, get, save) with two reference servers, a Cloudflare Worker on the free plan and a one-file Node server, plus a test that checks any backend against it. Read-only until the owner turns uploads on. Tested live with 13,330 posts from the last 24 hours.
 
 [code](https://github.com/Open-Research-Institute/nooscope) · [PR #3](https://github.com/Open-Research-Institute/nooscope/pull/3) · [PR #4](https://github.com/Open-Research-Institute/nooscope/pull/4) · [live](https://openresearchinstitute.org/nooscope/)
 
@@ -76,16 +76,13 @@ Memory and task counters for a systemd service, read from its cgroup.
 
 [More projects, in detail →](/projects/)
 
-## Skills
+## Tools
 
-- **Go**: what I build in. Learning it bottom-up, one standard-library package at a time.
-- **Linux**: bricked it once, been living in it since. Fedora daily.
-- **KVM, QEMU, libvirt**: my home lab runs on them; I'm rebuilding it by hand to make it mine.
-- **LXD, MAAS**: next on the path; where I'm heading.
-- **Python**: for tools I need today, not for systems.
-- **Docker**: I use it, and I learned the hard way that it rewrites your firewall.
-- **GitHub Actions**: CI on every push, so I'm not the judge of my own code.
-- **Git, Bash**
+- **Build with:** Go · Bash · Python
+- **Run on:** Linux (Fedora) · KVM · QEMU · libvirt · LXD · MAAS · Docker
+- **Ship with:** Git · GitHub Actions
+
+[My Linux setup →](/setup/)
 
 ## Some of My Latest Posts
 
@@ -97,7 +94,7 @@ Memory and task counters for a systemd service, read from its cgroup.
 
 | Platform | Address |
 | --- | --- |
-| 📧 Email | [breexzed@outlook.com](mailto:breexzed@outlook.com) |
+| 📧 Email | [hello@breexzed.me](mailto:hello@breexzed.me) |
 | 🐙 GitHub | [@breexzed](https://github.com/breexzed) |
 | 𝕏 X | [@breexzed_](https://x.com/breexzed_) |
 
@@ -105,4 +102,4 @@ Memory and task counters for a systemd service, read from its cgroup.
 
 ---
 
-*Updated Nov 2026.*
+*Updated Dec 2026.*

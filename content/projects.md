@@ -9,10 +9,10 @@ description: "What I've built, with code. Linux, Go, from the kernel up."
 
 `JavaScript · Node.js · Cloudflare Workers`
 
-A toolkit of instruments to visualize and make sense of how ideas spread. I'm a member of ORI and a contributor to the project.
+A toolkit of instruments to visualize and make sense of how ideas spread.
 
-- **Community Archive collector:** pulls tweets from the last N hours into the project's posts format, attaches replies to the tweets they answer, and reports every skipped tweet with its reason. First real run: 40 tweets, 34 kept, 0 problems.
-- **Bring your own backend:** a small Cloudflare Worker on the free plan that saves datasets and shares them by link. Anyone with the link can view; only the owner's password can save. Tested live with 13,330 posts from the last 24 hours.
+- **Community Archive collector:** one command pulls every tweet from the last N hours (or from one account) out of the Community Archive, ready for Nooscope to map. Under the hood: a Node CLI that writes the project's posts format, threads replies onto the tweets they answer, and logs every skipped tweet with its reason. First real run: 40 tweets, 34 kept, 0 problems.
+- **Bring your own backend:** anyone can save a dataset and share it by link, while the site itself stays free and static. Under the hood: a three-route HTTP interface (list, get, save) with two reference servers, a Cloudflare Worker on the free plan and a one-file Node server, plus a test that checks any backend against it. Read-only until the owner turns uploads on. Tested live with 13,330 posts from the last 24 hours.
 
 [code](https://github.com/Open-Research-Institute/nooscope) · [PR #3](https://github.com/Open-Research-Institute/nooscope/pull/3) · [PR #4](https://github.com/Open-Research-Institute/nooscope/pull/4) · [live](https://openresearchinstitute.org/nooscope/)
 

@@ -46,6 +46,15 @@ marked.use({
       const mark = level === 2 ? `<a class="hx" href="#${id}" aria-label="Link to this section"><span>#</span><span>#</span></a> ` : '';
       return `<h${level} id="${id}">${mark}${text}</h${level}>\n`;
     },
+    // ```console blocks read as a terminal: prompt in accent, command bright, output dimmed.
+    code(text, lang) {
+      if (lang !== 'console') return false;
+      const lines = text.split('\n').map((l) => {
+        const m = l.match(/^(\S+@\S+?\$ )(.*)$/);
+        return m ? `<span class="ps1">${esc(m[1])}</span><span class="cmd">${esc(m[2])}</span>` : `<span class="out">${esc(l)}</span>`;
+      });
+      return `<pre class="console"><code>${lines.join('\n')}</code></pre>\n`;
+    },
     // Content images never block first paint.
     image(href, title, text) {
       return `<img src="${href}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ''} loading="lazy" decoding="async">`;
@@ -235,7 +244,7 @@ const vars = {
   writing_list: topLevel.map((p) => `- [${p.data.title}](${url(p)})`).join('\n'),
   greentext: `<div class="greentext">\n${(home.greentext || []).map((l) => `<span>&gt; ${l}</span>`).join('\n')}\n</div>\n`,
 };
-for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects']]) {
+for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects'], ['manifesto.md', 'manifesto']]) {
   const { data, content } = matter(fs.readFileSync(path.join(CONTENT, file), 'utf8'));
   const md = content.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? `{{${k}}}`);
   const jsonld = rel === '' ? ld([{ '@type': 'WebSite', '@id': `${SITE.canonical}/#site`, url: `${SITE.canonical}/`, name: SITE.name, description: SITE.tagline, publisher: { '@id': PERSON['@id'] } }, PERSON])
@@ -298,7 +307,7 @@ ${(p.data.tags || []).map((t) => `    <category term="${xml(t)}"/>`).join('\n')}
 `);
 
 // --- discovery files: sitemap, robots, llms ------------------------------
-const pages = ['', 'offer', 'projects', 'writing', 'about', 'setup', ...posts.map((p) => `writing/${p.slug}`)];
+const pages = ['', 'offer', 'projects', 'writing', 'about', 'manifesto', 'setup', ...posts.map((p) => `writing/${p.slug}`)];
 const lastmod = (rel) => {
   const p = posts.find((x) => `writing/${x.slug}` === rel);
   return p?.date || topLevel.map((x) => x.date).sort().at(-1);
