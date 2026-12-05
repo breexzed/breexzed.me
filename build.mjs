@@ -46,6 +46,15 @@ marked.use({
       const mark = level === 2 ? `<a class="hx" href="#${id}" aria-label="Link to this section"><span>#</span><span>#</span></a> ` : '';
       return `<h${level} id="${id}">${mark}${text}</h${level}>\n`;
     },
+    // ```console blocks read as a terminal: prompt in accent, command bright, output dimmed.
+    code(text, lang) {
+      if (lang !== 'console') return false;
+      const lines = text.split('\n').map((l) => {
+        const m = l.match(/^(\S+@\S+?\$ )(.*)$/);
+        return m ? `<span class="ps1">${esc(m[1])}</span><span class="cmd">${esc(m[2])}</span>` : `<span class="out">${esc(l)}</span>`;
+      });
+      return `<pre class="console"><code>${lines.join('\n')}</code></pre>\n`;
+    },
     // Content images never block first paint.
     image(href, title, text) {
       return `<img src="${href}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ''} loading="lazy" decoding="async">`;
