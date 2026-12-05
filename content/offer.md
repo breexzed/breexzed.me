@@ -1,117 +1,57 @@
 ---
 title: Work with me
 head_title: Server setup, security & documentation for small teams | Breexzed
+todo: "ORI talk server link points to the post for now; turn it into a case study soon (needs Omar's yes on the text)."
 description: Linux server setup, hardening and documentation for small teams, from real servers I run.
 ---
 
 # Server setup, security & documentation for small teams
 
-## Who this is for
+Your product runs on a server nobody really owns, or you need one built properly from day one. I make it secure, recoverable and documented, then hand it back to you.
 
-- **You already have a server** running your product, but nobody really owns it. It was set up in a hurry, and it has "just worked" so far.
-- **You need a server set up** and want it done properly from day one.
-
-## The problem, in plain terms
-
-Most small teams can't confidently answer:
+## If any answer is "not sure", this is for you
 
 - Who can get into our server right now?
-- If it got hacked or died tonight, could we get back up? How fast?
-- Do our backups actually work? Has anyone ever tested one?
-- Would we even know if something broke?
-- If the one person who set it up left, could anyone else run it?
+- If it died tonight, could we get back up?
+- Would we know if something broke?
+- If the person who set it up left, could anyone else run it?
 
-If any answer is "not sure," that's what this fixes.
+## What you get
 
-## Two ways to start
+1. **Health check** (if you already have a server running). I look, I don't touch. A short report: every issue rated high, medium or low, in plain words.
+2. **Lock-down** (or **setup** from scratch). I fix what the report found, one change at a time: key-only access, only the ports you need, automatic security updates, backups tested by restoring one.
+3. **Operating manual.** What runs where, how to get in, what to do when it breaks. The test: your team follows it without calling me.
+4. **Handover.** A walkthrough call, then I remove my own access.
 
-| You have a server | You need a server |
-|---|---|
-| 1. Health check | 1. Setup, secure from day one |
-| 2. Lock-down | 2. Operating manual |
-| 3. Operating manual | 3. Handover |
-| 4. Handover | |
+While I work: my own login (never root), every action recorded, a snapshot before any change.
 
-## What happens, step by step
+## Recent work
 
-### 1. Health check: I look, I don't touch
+- **[ORI talk server](/writing/server-audit/).** A security audit for [Open Research Institute](https://openresearchinstitute.org/). 11 issues found; the one high-risk issue fixed the same day. Report and runbook handed over.
 
-I go through your server and find out:
+## Price
 
-- Is it up to date, or missing security fixes?
-- Who can log in, and how?
-- What's open to the internet that shouldn't be?
-- What's running, and does it all need to be?
-- Do backups exist, and do they actually restore?
-- Will you find out when something breaks, or will your customers tell you?
-
-**You get:** a short report. Every issue is rated high, medium or low, with what it means for your business and what to do about it.
-
-### 2. Lock-down: I fix what the report found
-
-One change at a time, planned so nothing goes down unexpectedly.
-
-- Only your team can get in, using secure keys instead of passwords.
-- Only the doors you need are open to the internet.
-- Security updates install themselves.
-- Unused software and old accounts are removed.
-- Backups are set up and **tested by actually restoring one.**
-
-**You get:** a before-and-after list of every change made.
-
-### Setup (replaces steps 1–2 if you don't have a server yet)
-
-- Choose the right provider and size for your budget.
-- Build it secure from the first day, with everything in "Lock-down" included.
-- Get your app running, with backups and alerts in place.
-
-**You get:** a working, secure server, plus the same before-and-after list.
-
-### 3. Operating manual: you're never dependent on me
-
-A plain document your team can follow without me:
-
-- What runs where, and how the pieces connect.
-- How to get in, and who has access.
-- Everyday tasks: updating the app, restarting, checking what went wrong.
-- What to do when things break, step by step, including restoring from backup.
-
-**You get:** a manual you own. The test: someone on your team can follow it without calling me.
-
-### 4. Handover
-
-- A call where I walk you through what I found, what I changed, and the manual.
-- I remove my own access, and you confirm it's gone.
-- We agree what's next: done, or ongoing monthly support.
-
-## How I keep your systems safe while I work
-
-- I never ask for your main password or "root" access.
-- You create a personal login for me, and every admin action I take is recorded.
-- You (or I, with your OK) take a snapshot before I change anything, so there's always a way back.
-- At the end, my access is removed and any passwords I saw are changed.
-
-## Not included
-
-- Changes to your app's code
-- 24/7 on-call (available as ongoing support, by agreement)
-
-## Time and price
-
-| | Time | Foreign clients | Nigerian clients |
+| | Time | USD | NGN |
 |---|---|---|---|
 | Health check | 1–2 days | $150 | ₦120,000 |
-| Full path (health check through handover) | 1–2 weeks | $600 (health check included) | ₦480,000 (health check included) |
-| Setup from scratch | 3–5 days (plus provider costs) | $700 | ₦560,000 |
-| Ongoing support | monthly | $120/month | ₦100,000/month |
+| Full path (steps 1–4) | 1–2 weeks | $600 | ₦480,000 |
+| Setup from scratch | 3–5 days | $700 | ₦560,000 |
+| Ongoing support | monthly | $120/mo | ₦100,000/mo |
 
-- Teams based in Nigeria pay in naira; everyone else pays in USD.
-- Start with the health check alone; if you continue, its fee counts toward the full path.
-- Ongoing support has a defined scope: monthly updates, a backup restore test, a log review, and up to 2 hours of fixes.
-- Prices are per server. Anything bigger is quoted separately.
+Per server. Not included: app code changes, 24/7 on-call.
+
+## More than a server?
+
+I also build and run backends and the runtime under them: APIs, workers, deployment.
+
+Most recently:
+
+- [Nooscope's bring-your-own-backend](https://github.com/Open-Research-Institute/nooscope/pull/4)
+
+Tell me what you need and I'll give you a price for that job.
 
 ## Next step
 
-A 20-minute call to understand your setup. No commitment.
+A 20-minute call to understand what you need and what you run today. No commitment.
 
-**[Email me: breexzed@outlook.com](mailto:breexzed@outlook.com?subject=Server%20health%20check)**
+**[Email me: hello@breexzed.me](mailto:hello@breexzed.me?subject=Server%20health%20check)**
