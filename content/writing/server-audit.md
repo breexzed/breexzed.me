@@ -18,7 +18,7 @@ connects: []
 
 So, you got the message in the title as a log on your machine, nice, that's internet neighbours welcoming you to the internet. I got welcomed as well. I didn't know what it meant either: `error: maximum authentication attempts exceeded for root from {IP} port 53360 ssh2 [preauth]`
 
-Maybe Omar's having trouble logging in. Omar's the only other person with access to this server, but, Nov 28 16:29:22? Shouldn't Omar be on his way back to the US from London? There's nothing important happening for Omar to have to log in at this time, on this day. Even if he needed to, he shouldn't be having troubles with it, he gave me the access I have...
+Maybe [Omar](https://omarshehata.me/)'s having trouble logging in. Omar's the only other person with access to this server, but, Nov 28 16:29:22? Shouldn't Omar be on his way back to the US from London? There's nothing important happening for Omar to have to log in at this time, on this day. Even if he needed to, he shouldn't be having troubles with it, he gave me the access I have...
 
 I had different thoughts racing through my head.
 
