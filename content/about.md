@@ -6,7 +6,7 @@ title: About
 
 <img class="portrait" src="/assets/portrait.webp" alt="BREEXZED portrait" width="132" height="132">
 
-Hey there, I'm **Breexzed**. I'm a self-taught infrastructure engineer with an otherworldly love for computers. Electronic devices have played a massive role in shaping my life. My dad and maternal grandfather were what people locally called "Radionics"—electronic engineers, though Radionic was the name that stuck here. My grandfather still practices to this day.
+Hey there, I'm **Breexzed**. Sam, if we've worked together. I'm a self-taught infrastructure engineer with an otherworldly love for computers. Electronic devices have played a massive role in shaping my life. My dad and maternal grandfather were what people locally called "Radionics"—electronic engineers, though Radionic was the name that stuck here. My grandfather still practices to this day.
 
 My mother used to be a teacher, her mother was a teacher, and three out of four of my mother's siblings have taught at some point in their lives. As the firstborn of her family, my mother had me in her teens. She had to drop out of the polytechnic where she was studying computer science just to raise me. She sacrificed her own path so that I could become someone, raising me as a single mother. I owe her everything.
 
