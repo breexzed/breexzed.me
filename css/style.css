@@ -76,3 +76,8 @@ h3 em { font-weight: normal; color: #888; }
 }
 
 nav a.cta { font-weight: 700; }
+
+/* ```console blocks: a terminal session, not just code. */
+pre.console .ps1 { color: var(--accent); user-select: none; }
+pre.console .cmd { color: #fff; }
+pre.console .out { opacity: .75; }
