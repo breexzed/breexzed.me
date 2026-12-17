@@ -9,7 +9,7 @@ REMOTE="${CODEBERG_REMOTE:-git@codeberg.org:Breexzed/breexzed.me.git}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 SRC_SHA="$(git rev-parse --short HEAD)"
-[ -z "$(git status --porcelain -- content css static build.mjs)" ] || { echo "uncommitted site changes; commit first so the published build matches a commit" >&2; exit 1; }
+[ -z "$(git status --porcelain -- content css static build.mjs scripts/cards.mjs assets-src/og)" ] || { echo "uncommitted site changes; commit first so the published build matches a commit" >&2; exit 1; }
 
 BASE=/breexzed.me SITE_URL=https://breexzed.codeberg.page/breexzed.me node build.mjs
 

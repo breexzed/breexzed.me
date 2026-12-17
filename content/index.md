@@ -2,7 +2,7 @@
 title: Home
 head_title: Breexzed | Server setup, security & documentation for small teams
 description: Infrastructure engineering · Linux, Go, from the kernel up.
-# The greentext: written once here, shown in the home page's whoami?.
+# The greentext: written once here, shown on the About page.
 greentext:
   - "kid from Africa big tech dreams"
   - "internet friend sent pc to begin with"
@@ -18,88 +18,72 @@ greentext:
 
 <img class="portrait" src="/assets/portrait.webp" alt="Breexzed portrait" width="132" height="132">
 
-{{greentext}}
-I'm a self-taught infrastructure engineer with an otherworldly love for computers. I'm building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I enjoy writing programs that watch the machine run from the inside, and rebuilding the technologies I find along the way. I also [set up, secure and document Linux servers for small teams](/offer/), and I write about it from real servers I run. I love music, and lately, the gym. Music is what keeps me in touch with who I truly am. My mind as a reflection of my body is something I take seriously.
+<p id="notable-things-i-ve-done">I <a href="/offer/">set up, secure and document Linux servers for small teams</a>. I'm a self-taught infrastructure engineer with an otherworldly love for computers, building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I write programs that watch the machine run from the inside, and rebuild the technologies I find along the way. In Nov 2026 I received a 3-month open source software grant, funded by <a href="https://shaneandersen.com/">Shane Andersen</a> through the <a href="https://openresearchinstitute.org/">Open Research Institute</a>, to build a federated knowledge system on Freenet for ORI.</p>
+
+<p class="contact-line">For server work, questions, or anything else: <a href="mailto:hello@breexzed.me">hello@breexzed.me</a>.</p>
 
 [Read more about who I am →](/about/)
 
-## What I'm Up To Now
+## Server work
 
-- **Mastering server-side technologies** on [iximiuz Labs](https://labs.iximiuz.com/u/breexzed), one skill path at a time, in real Linux environments.
+Your product runs on a server nobody really owns, or you need one built properly from day one. I make it secure, recoverable and documented, then hand it back to you.
 
-- **Contributing to [Nooscope](/#nooscope)** at the [Open Research Institute](https://openresearchinstitute.org/): instruments for seeing how ideas spread.
+<table class="offer-table">
+<thead>
+<tr><th scope="col">Service</th><th scope="col">Time</th><th scope="col">Price</th></tr>
+</thead>
+<tbody>
+<tr><td>Health check</td><td>1–2 days</td><td>$150 / ₦120,000</td></tr>
+<tr><td>Full path (steps 1–4)</td><td>1–2 weeks</td><td>$600 / ₦480,000</td></tr>
+<tr><td>Setup from scratch</td><td>3–5 days</td><td>$700 / ₦560,000</td></tr>
+<tr><td>Ongoing support</td><td>monthly</td><td>$120/mo / ₦100,000/mo</td></tr>
+</tbody>
+</table>
 
-- **Home labbing** with KVM, libvirt, QEMU, LXD and MAAS, learning Linux internals along the way and documenting the interfaces I run into and what working with them was like.
+[A 20-minute call](mailto:hello@breexzed.me?subject=Server%20health%20check) to understand what you need and what you run today. No commitment.
 
-- **Learning [Freenet](https://freenet.org/)**, to build a federated knowledge system for a [research institute](/#notable-things-i-ve-done).
+**Availability:** two slots open in January 2027.
 
-## Notable Things I've Done
-
-- **Nov 2026:** Received a 3-month open source software grant, funded by [Shane Andersen](https://shaneandersen.com/) through the [Open Research Institute](https://openresearchinstitute.org/), to build a federated knowledge system on Freenet for ORI.
-
-## Projects I've Worked On {#work}
-
-### Nooscope, Open Research Institute — *Nov 2026 – present* {#nooscope}
-
-`JavaScript · Node.js · Cloudflare Workers`
-
-A toolkit of instruments to visualize and make sense of how ideas spread.
-
-- **Community Archive collector:** one command pulls every tweet from the last N hours (or from one account) out of the Community Archive, ready for Nooscope to map. Under the hood: a Node CLI that writes the project's posts format, threads replies onto the tweets they answer, and logs every skipped tweet with its reason. First real run: 40 tweets, 34 kept, 0 problems.
-- **Bring your own backend:** anyone can save a dataset and share it by link, while the site itself stays free and static. Under the hood: a three-route HTTP interface (list, get, save) with two reference servers, a Cloudflare Worker on the free plan and a one-file Node server, plus a test that checks any backend against it. Read-only until the owner turns uploads on. Tested live with 13,330 posts from the last 24 hours.
-
-[code](https://github.com/Open-Research-Institute/nooscope) · [PR #3](https://github.com/Open-Research-Institute/nooscope/pull/3) · [PR #4](https://github.com/Open-Research-Institute/nooscope/pull/4) · [live](https://openresearchinstitute.org/nooscope/)
-
-### Pulsed — *Oct 2026 – present* {#pulsed}
-
-`Go · Linux /proc · standard library only`
-
-A Linux process monitor in Go, built from /proc up.
-
-- Lists processes from /proc and parses /proc/PID/stat, including process names with spaces and ")".
-- 125 lines of Go, 136 lines of tests, CI on every push.
-- Next: measure how many short-lived processes a once-per-second read misses, then try eBPF.
-
-[code](https://github.com/breexzed/pulsed)
-
-### svcstat — *Oct 2026 – Nov 2026* {#svcstat}
-
-`Go · systemd · cgroup v2 · standard library only`
-
-Memory and task counters for a systemd service, read from its cgroup.
-
-- Asks systemd for the unit's state and cgroup path, and refuses to read counters for a unit that isn't loaded and running: a stopped unit also has an empty cgroup path.
-- Reads `memory.current`, `memory.peak` and `pids.current` from `/sys/fs/cgroup`, and checks every number against `systemctl show`.
-- Never prints 0 on a failed read. No result is better than a wrong one.
-
-[code](https://github.com/breexzed/svcstat)
-
-[More projects, in detail →](/projects/)
-
-## Tools
-
-- **Build with:** Go · Bash · Python
-- **Run on:** Linux (Fedora) · KVM · QEMU · libvirt · LXD · MAAS · Docker
-- **Ship with:** Git · GitHub Actions
-
-[My Linux setup →](/setup/)
+[What you get, and how it works →](/offer/)
 
 ## Some of My Latest Posts
 
+<ul class="sel">
 {{latest_posts}}
+</ul>
 
-[View all posts →](/writing/)
+<p class="seeall"><a href="/writing/">View all posts →</a></p>
 
-## Where You Can Reach Me
-
-| Platform | Address |
-| --- | --- |
-| 📧 Email | [hello@breexzed.me](mailto:hello@breexzed.me) |
-| 🐙 GitHub | [@breexzed](https://github.com/breexzed) |
-| 𝕏 X | [@breexzed_](https://x.com/breexzed_) |
-
-<p class="elsewhere">elsewhere: <a rel="me" href="https://mastodon.social/@breexzed">Mastodon</a> · <a rel="me" href="https://codeberg.org/Breexzed">Codeberg</a></p>
-
----
+## Current work
 
 *Updated Dec 2026.*
+
+- **Dec 2026 — [ORI talk server audit](/case-study/ori-talk-server/):** 11 issues found; the high-risk one fixed the same day. Report and runbook handed over.
+
+- **Nov 2026 — [Nooscope](/#nooscope), Open Research Institute:** the Community Archive collector and a bring-your-own backend, tested live on 13,330 posts.
+
+- **Nov 2026 — ORI grant:** three months of funding to build a federated knowledge system on [Freenet](https://freenet.org/); in progress.
+
+- **Oct 2026 – present — [Pulsed](https://github.com/breexzed/pulsed):** a Linux process monitor in Go, reading from /proc, with CI on every push.
+
+## Projects {#work}
+
+What I've built, with code. Linux, Go, from the kernel up.
+
+<ul>
+<li id="nooscope"><a href="https://github.com/Open-Research-Institute/nooscope">Nooscope</a>: A toolkit of instruments to visualize and make sense of how ideas spread.</li>
+<li id="pulsed"><a href="https://github.com/breexzed/pulsed">Pulsed</a>: A Linux process monitor in Go, built from /proc up.</li>
+<li id="svcstat"><a href="https://github.com/breexzed/svcstat">svcstat</a>: Memory and task counters for a systemd service, read from its cgroup.</li>
+</ul>
+
+<p class="seeall"><a href="/projects/">More projects, in detail →</a></p>
+
+## Tools
+
+<ul class="sel">
+<li><span class="t">Build with:</span> <span class="x-inline">Go · Bash · Python</span></li>
+<li><span class="t">Run on:</span> <span class="x-inline">Linux (Fedora) · KVM · QEMU · libvirt · LXD · MAAS · Docker</span></li>
+<li><span class="t">Ship with:</span> <span class="x-inline">Git · GitHub Actions</span></li>
+</ul>
+
+<p class="seeall"><a href="/setup/">My Linux setup →</a></p>

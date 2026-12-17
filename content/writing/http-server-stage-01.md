@@ -6,6 +6,7 @@ type: projects
 folder: false
 status: published
 date: 2026-09-13
+card: true
 label: stage 01
 parent: building_an_http_server_from_scratch
 depth: 2

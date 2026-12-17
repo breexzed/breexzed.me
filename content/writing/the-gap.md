@@ -5,6 +5,7 @@ formula: acceleration -> distance
 type: articulation
 status: published
 date: 2026-05-15
+card: true
 label: articulation
 parent: root
 depth: 1

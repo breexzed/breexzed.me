@@ -4,6 +4,7 @@ formula: interfaces + observability -> understanding
 type: articulation
 status: published
 date: 2026-11-05
+card: true
 label: articulation
 parent: root
 depth: 1

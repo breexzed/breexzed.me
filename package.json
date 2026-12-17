@@ -1,12 +1,13 @@
 {
-  "name": "breexzed-site-1-5",
+  "name": "breexzed-site",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "serve": "node scripts/dev.mjs --no-watch",
     "cards": "node scripts/cards.mjs",
-    "pages:codeberg": "bash scripts/codeberg-pages.sh",
-    "serve": "node build.mjs && python3 -m http.server 8081 -d dist"
+    "pages:codeberg": "bash scripts/codeberg-pages.sh"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

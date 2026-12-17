@@ -1,31 +1,97 @@
 # breexzed.me
 
-This is my home on the web: my writing, my build logs, my projects, and the service I offer. Every page starts as a markdown file in `content/`. A small build step turns those files into a site. Live at [breexzed.me](https://www.breexzed.me); projects at [/projects/](https://www.breexzed.me/projects/), offer at [/offer/](https://www.breexzed.me/offer/). `/portfolio/` forwards to `/projects/`, keeping the `#fragment`.
+Source for [breexzed.me](https://www.breexzed.me): writing, TILs, projects, and server work.
+Markdown files in `content/` are built into a static site with one small Node script.
 
-| Path | What it is |
-|---|---|
-| `content/writing/*.md` | Posts, copied from `nodes/`. `parent:` makes a page a child (build-log stages). `date:` = first publish (verified against the old repo's git history and the linked commits). |
-| `content/{index,about,setup,offer,projects}.md` | Home, whoami, Linux setup, offer, projects. `head_title:` overrides the `<title>`; `description:` falls back to the first paragraph. `{{latest_posts}}` / `{{writing_list}}` are filled at build time. |
-| `css/style.css` | ~2KB, inlined into every page at build time (no stylesheet request). Reference stylesheet + soft accent, Departure Mono headings, hung `##` permalinks, greentext ramp, portfolio spacing. |
-| `build.mjs` | Markdown -> `dist/**/index.html` with one template, plus `feed.xml` (Atom), `sitemap.xml`, `robots.txt`, `llms.txt` and schema.org JSON-LD (Person, WebSite, BlogPosting). Fails the build on a broken redirect or a missing old anchor. |
-| `static/` | Copied into `dist/` as-is: subset font (6KB), `portrait.webp` (2KB), `favicon.png` (0.5KB), roadmap SVG (lazy-loaded). |
-| `assets-src/` | Originals (portrait SVG, full font). Not shipped; regenerate the static versions from these if they change. |
+## Quick start
 
 ```bash
 npm install
-npm run serve    # build, then http://localhost:8081
-npm run cards    # re-render link-preview cards (needs Chromium); commit static/assets/og/
+npm run dev      # rebuild on change + serve at http://localhost:8081
+npm run build    # production build -> dist/
+npm run serve    # build once and serve
+npm run cards    # re-render all preview cards (needs Chromium)
 ```
 
-Preview cards come from `assets-src/og/card.html`: `story` for home/about, `compressed` for the portfolio, `field` with the post's title + `formula` for each post. Card URLs carry a content hash, so Discord/X fetch a new card after a re-render instead of serving their cached one. Run `npm run cards` after adding a post or changing a title.
+Requires Node 20+. Chromium is optional and only used for preview cards.
+
+## Authoring
+
+### Writing
+
+Add `content/writing/<slug>.md`:
+
+```md
+---
+title: My post
+date: 2026-12-17
+tags: [linux, go]
+excerpt: One or two lines for lists and search.
+description: Optional meta description; otherwise excerpt or first paragraph.
+card: true
+---
+
+Post body in Markdown.
+```
+
+- `card: true` opts into a custom OG image at `static/assets/og/writing/<slug>.png`.
+  The build renders it automatically when missing or when `title`/`formula` change, if Chromium is available.
+  Run `npm run cards` to force-render every opted-in card and `home.png` (for example after editing `assets-src/og/card.html`).
+  Source hashes live in `assets-src/og/cards.json`; `formula:` is the optional short subtitle on the card.
+- `status: draft` excludes the post from the build.
+- `id:` + `parent:` attaches a child post (build-log stages) to another post.
+- Copying an old post with an `id:` also needs a `/node/<id>/` redirect in `vercel.json`; the build enforces it.
+
+### TILs
+
+Add `content/til/<slug>.md`:
+
+```md
+---
+title: "Short fix title"
+date: 2026-12-17
+tags: [linux, fedora]
+---
+
+What broke, what fixed it, commands.
+```
+
+TILs generate individual pages, tag pages, index links, feed entries, and `.md` copies.
+There is no draft flag for TILs. Quote titles containing `:`.
+
+### Standalone pages
+
+Edit `content/index.md`, `about.md`, `setup.md`, `offer.md`, `projects.md`, `manifesto.md`, or `case-study-ori.md`.
+Their `description:` frontmatter is the meta description; if absent, the first paragraph is used.
+`{{latest_posts}}`, `{{til_list}}`, and `{{greentext}}` are filled at build time.
+
+## What the build does
+
+- Renders HTML pages with canonical URLs, meta, Open Graph/Twitter cards, and schema.org JSON-LD.
+- Generates a clean `.md` copy of every post, TIL, standalone page, and archive (`/page.md`).
+- Builds tag pages, year archives, TIL pages and TIL tags.
+- Writes `feed.xml` (posts + TILs), `sitemap.xml`, `robots.txt`, `llms.txt`, and `llms-full.txt`.
+- Inlines CSS, preloads fonts, hashes assets for long-term caching.
+- Checks the build and exits non-zero on broken internal links or fragments, broken redirect targets, missing assets, or missing legacy anchors.
+- Writes `dist/`; nothing is served from source.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `content/` | Source Markdown: `writing/`, `til/`, standalone pages |
+| `build.mjs` | Static generator, feed/sitemap/llms discovery files, build checks |
+| `scripts/dev.mjs` | Local server + file watcher (`npm run dev`) |
+| `scripts/cards.mjs` | Preview-card renderer and card manifest |
+| `scripts/codeberg-pages.sh` | Manual Codeberg Pages mirror deploy |
+| `css/style.css` | Inlined stylesheet |
+| `static/` | Copied to `dist/` as-is (fonts, images, OG cards, favicon) |
+| `assets-src/` | Originals used to produce static assets and cards |
+| `vercel.json` | Redirects and response headers |
 
 ## Mirrors
 
-The same site, in case the domain or a host goes away. Canonical links always point to breexzed.me.
+Canonical links always point to `breexzed.me`.
 
-| Where | How it updates |
-|---|---|
-| [breexzed.github.io/breexzed.me](https://breexzed.github.io/breexzed.me/) | Automatic on push to `main` (`.github/workflows/pages.yml`). |
-| [breexzed.codeberg.page/breexzed.me](https://breexzed.codeberg.page/breexzed.me/) | `npm run pages:codeberg` from this machine (builds, force-pushes `dist/` to the Codeberg `pages` branch). |
-
-Source is pushed to both GitHub and Codeberg by a plain `git push` (origin has two push URLs).
+- GitHub Pages mirror: automatic on push to `main` via `.github/workflows/pages.yml`.
+- Codeberg Pages mirror: `npm run pages:codeberg` from a clean worktree.

@@ -4,6 +4,7 @@ formula: spreading is not judgment
 type: articulation
 status: published
 date: 2026-11-15
+card: true
 label: articulation
 parent: root
 depth: 1

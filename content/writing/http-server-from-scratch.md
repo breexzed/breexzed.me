@@ -6,6 +6,7 @@ type: projects
 folder: true
 status: published
 date: 2026-09-13
+card: true
 label: project
 parent: root
 depth: 1

@@ -3,6 +3,7 @@ title: maximum authentication attempts exceeded for root
 type: articulation
 status: published
 date: 2026-12-05
+card: true
 label: articulation
 parent: root
 depth: 1

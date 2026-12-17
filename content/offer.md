@@ -1,13 +1,14 @@
 ---
 title: Work with me
 head_title: Server setup, security & documentation for small teams | Breexzed
-todo: "ORI talk server link points to the post for now; turn it into a case study soon (needs Omar's yes on the text)."
 description: Linux server setup, hardening and documentation for small teams, from real servers I run.
 ---
 
 # Server setup, security & documentation for small teams
 
 Your product runs on a server nobody really owns, or you need one built properly from day one. I make it secure, recoverable and documented, then hand it back to you.
+
+**Availability:** two slots open in January 2027.
 
 ## If any answer is "not sure", this is for you
 
@@ -25,13 +26,19 @@ Your product runs on a server nobody really owns, or you need one built properly
 
 While I work: my own login (never root), every action recorded, a snapshot before any change.
 
-## Recent work
+## Past work
 
-- **[ORI talk server](/writing/server-audit/).** A security audit for [Open Research Institute](https://openresearchinstitute.org/). 11 issues found; the one high-risk issue fixed the same day. Report and runbook handed over.
+- **Dec 2026 — ORI talk server audit** ([Open Research Institute](https://openresearchinstitute.org/)). Security audit of a shared talk server. 11 issues found; the high-risk one fixed the same day. Report and runbook handed over. [Case study](/case-study/ori-talk-server/) · [Write-up](/writing/server-audit/).
+
+- **Nov 2026 — Nooscope** (Open Research Institute). Community Archive collector and bring-your-own backend. First run: 40 tweets, 34 kept, 0 problems. Backend tested live on 13,330 posts.
+
+- **Oct 2026 – Nov 2026 — svcstat** (open source). Memory and task counters for systemd services, read from cgroup v2 and checked against `systemctl show`. [Code](https://github.com/breexzed/svcstat).
+
+- **Oct 2026 – present — Pulsed** (open source). Linux process monitor in Go, built from /proc up. [Code](https://github.com/breexzed/pulsed).
 
 ## Price
 
-| | Time | USD | NGN |
+| Service | Time | USD | NGN |
 |---|---|---|---|
 | Health check | 1–2 days | $150 | ₦120,000 |
 | Full path (steps 1–4) | 1–2 weeks | $600 | ₦480,000 |
@@ -52,6 +59,6 @@ Tell me what you need and I'll give you a price for that job.
 
 ## Next step
 
-A 20-minute call to understand what you need and what you run today. No commitment.
+[A 20-minute call](mailto:hello@breexzed.me?subject=Server%20health%20check) to understand what you need and what you run today. No commitment.
 
 **[Email me: hello@breexzed.me](mailto:hello@breexzed.me?subject=Server%20health%20check)**
