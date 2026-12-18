@@ -178,9 +178,11 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
     <link rel="preload" href="/fonts/departure-mono/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/ibm-plex/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
     <script>
-      try {
-        if (localStorage.getItem('breexzed-theme') === 'one-dark') document.documentElement.dataset.theme = 'one-dark';
-      } catch {}
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('breexzed-theme'); } catch {}
+        if (saved === 'one-dark' || (!saved && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.dataset.theme = 'one-dark';
+      })();
     </script>
     <style>${CSS}</style>
 </head>
@@ -225,6 +227,8 @@ ${article ? `<article>\n${body}\n</article>` : body}
         const root = document.documentElement;
         const button = document.querySelector('.theme-toggle');
         if (!button) return;
+        const light = matchMedia('(prefers-color-scheme: light)');
+        const savedTheme = () => { try { return localStorage.getItem(key); } catch { return null; } };
         const sync = () => {
           const on = root.dataset.theme === 'one-dark';
           const label = on ? 'Switch to default theme' : 'Switch to One Dark theme';
@@ -232,14 +236,21 @@ ${article ? `<article>\n${body}\n</article>` : body}
           button.setAttribute('aria-label', label);
           button.title = label;
         };
+        const applySystem = () => {
+          const saved = savedTheme();
+          if (saved === 'one-dark' || (!saved && light.matches)) root.dataset.theme = 'one-dark';
+          else delete root.dataset.theme;
+          sync();
+        };
         button.addEventListener('click', () => {
           const on = root.dataset.theme === 'one-dark';
+          try { localStorage.setItem(key, on ? 'default' : 'one-dark'); } catch {}
           if (on) delete root.dataset.theme;
           else root.dataset.theme = 'one-dark';
-          try { on ? localStorage.removeItem(key) : localStorage.setItem(key, 'one-dark'); } catch {}
           sync();
         });
-        sync();
+        if (light.addEventListener) light.addEventListener('change', () => { if (!savedTheme()) applySystem(); });
+        applySystem();
       })();
     </script>
 </body>
