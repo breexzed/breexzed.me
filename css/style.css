@@ -92,7 +92,7 @@ h3 em { font-weight: normal; color: var(--muted-strong); }
 .projects h3 { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .projects h1 + h3 { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
 .projects h3:target { color: var(--accent); }
-.portrait { width: 132px; height: 132px; image-rendering: pixelated; border: 1px solid var(--line); }
+.portrait { width: 132px; height: 132px; image-rendering: pixelated; border: 1px solid var(--line); margin-left: 0; margin-right: auto; }
 
 /* Home selections: one-line items that follow each other tightly, hairline only where a row ends. */
 .sel { margin: 0 0 .4rem; padding: 0; list-style: none; }
