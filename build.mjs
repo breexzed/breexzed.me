@@ -190,7 +190,10 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
     <a class="skip" href="#main">Skip to content</a>
     <div class="container">
         <header>
-            <p class="site-name"><a href="/">${SITE.name}</a></p>
+            <div class="site-head">
+                <p class="site-name"><a href="/">${SITE.name}</a></p>
+                <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to One Dark theme" title="Switch to One Dark theme"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/></svg></button>
+            </div>
             <p class="subtitle">${esc(SITE.subtitle)}</p>
             <nav class="site-nav" aria-label="Main">
                 <a href="/">Home</a>
@@ -199,7 +202,6 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
                 <a href="/writing/">Writing</a>
                 <a href="/til/">TILs</a>
                 <a href="/about/">About</a>
-                <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to One Dark theme" title="Switch to One Dark theme"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/></svg></button>
             </nav>
             <div class="site-social">
                 <span>Find me:</span>

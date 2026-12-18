@@ -62,7 +62,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-evenly; row-gap: 8p
 @media (max-width: 640px) { .site-social a { gap: 0; } .site-social .label { display: none; } }
 pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; }
 
-img { max-width: 100%; height: auto; display: block; margin: 1rem 0; }
+img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
 table { display: block; overflow-x: auto; }
 code { overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
@@ -71,7 +71,10 @@ pre code { overflow-wrap: normal; }
 /* Display type: Departure Mono (subset), 11px grid, single weight. Prose is IBM Plex Sans (above). */
 @font-face { font-family: 'Departure Mono'; src: url('/fonts/departure-mono/DepartureMono-Regular.woff2') format('woff2'); font-display: swap; }
 h1, h2 { font-family: 'Departure Mono', monospace; font-weight: 400; }
-header .site-name { font-family: 'Departure Mono', monospace; margin: 0; font-size: 44px; line-height: 1.1; }
+.site-head { position: relative; display: flex; justify-content: center; }
+.site-head .theme-toggle { position: absolute; right: 0; top: 4px; }
+header .site-name { font-family: 'Departure Mono', monospace; margin: 0; font-size: 44px; line-height: 1.1; text-align: center; }
+header .subtitle { text-align: center; text-wrap: balance; }
 main h1 { font-size: 33px; line-height: 1.2; }
 h2 { font-size: 22px; position: relative; }
 h3 { font-size: 1.05em; }
@@ -126,6 +129,7 @@ ul li { margin-bottom: 10px; }
     main h1 { font-size: 26px; }
     h2 { font-size: 19px; }
     ul, ol { padding-left: 1.25rem; }
+    .sel .m { display: block; margin-left: 0; }
 }
 
 nav a.cta { font-weight: 700; }
