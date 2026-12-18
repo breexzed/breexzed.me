@@ -177,6 +177,11 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">${jsonld ? `\n    <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
     <link rel="preload" href="/fonts/departure-mono/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/ibm-plex/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      try {
+        if (localStorage.getItem('breexzed-theme') === 'one-dark') document.documentElement.dataset.theme = 'one-dark';
+      } catch {}
+    </script>
     <style>${CSS}</style>
 </head>
 <body${cls ? ` class="${cls}"` : ''}>
@@ -192,6 +197,7 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
                 <a href="/writing/">Writing</a>
                 <a href="/til/">TILs</a>
                 <a href="/about/">About</a>
+                <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to One Dark theme" title="Switch to One Dark theme"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/></svg></button>
             </nav>
             <div class="site-social">
                 <span>Find me:</span>
@@ -213,6 +219,29 @@ ${article ? `<article>\n${body}\n</article>` : body}
             <p><small>Work with me: <a href="/offer/">Server setup, security & documentation</a> · Source: <a href="https://github.com/breexzed/breexzed.me">github.com/breexzed/breexzed.me</a> · <a href="/feed.xml">Feed</a></small></p>
         </footer>
     </div>
+    <script>
+      (() => {
+        const key = 'breexzed-theme';
+        const root = document.documentElement;
+        const button = document.querySelector('.theme-toggle');
+        if (!button) return;
+        const sync = () => {
+          const on = root.dataset.theme === 'one-dark';
+          const label = on ? 'Switch to default theme' : 'Switch to One Dark theme';
+          button.setAttribute('aria-pressed', String(on));
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        };
+        button.addEventListener('click', () => {
+          const on = root.dataset.theme === 'one-dark';
+          if (on) delete root.dataset.theme;
+          else root.dataset.theme = 'one-dark';
+          try { on ? localStorage.removeItem(key) : localStorage.setItem(key, 'one-dark'); } catch {}
+          sync();
+        });
+        sync();
+      })();
+    </script>
 </body>
 </html>
 `;
