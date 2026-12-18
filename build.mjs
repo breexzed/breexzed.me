@@ -296,8 +296,9 @@ const childrenOf = (p) => posts.filter((c) => p.id && c.parent === p.id).sort((a
 const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const tagSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const excerptOf = (p) => p.data.excerpt ? summarize(p.data.excerpt) : summarize(p.content);
-const postItemHtml = (p) => `<li><a class="t" href="${url(p)}">${esc(p.data.title)}</a> <span class="m">${fmtDate(p.date)}</span><span class="x">${esc(excerptOf(p))}</span></li>`;
-const postItem = (p) => `- **[${p.data.title}](${url(p)})** — *${fmtDate(p.date)}*`;
+const listTitle = (p) => p.data.list_title || p.data.title;
+const postItemHtml = (p) => `<li><a class="t" href="${url(p)}">${esc(listTitle(p))}</a> <span class="m">${fmtDate(p.date)}</span><span class="x">${esc(excerptOf(p))}</span></li>`;
+const postItem = (p) => `- **[${listTitle(p)}](${url(p)})** — *${fmtDate(p.date)}*`;
 const listMd = (ps) => ps.map(postItem).join('\n\n'); // loose list = <li><p>, as in the reference
 
 const years = [...new Set(topLevel.map((p) => p.date.slice(0, 4)))].sort().reverse();

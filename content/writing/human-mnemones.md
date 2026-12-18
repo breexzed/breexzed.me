@@ -1,5 +1,6 @@
 ---
 title: Human Mnemones
+list_title: Human Mnemones (Freenet Once Again Part 1)
 formula: spreading is not judgment
 type: articulation
 status: published
