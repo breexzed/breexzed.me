@@ -6,7 +6,7 @@ description: A security audit of the Open Research Institute's talk server. 11 i
 
 # ORI talk server security audit
 
-**Client:** [Open Research Institute](https://openresearchinstitute.org/)  
+**Organization:** [Open Research Institute](https://openresearchinstitute.org/)  
 **Scope:** security audit of a shared talk server, then fix what the audit found  
 **Time:** one afternoon for the audit; the high-risk issue fixed the same day  
 **Result:** 11 issues found, rated high, medium or low. High-risk issue closed, report and runbook handed over.

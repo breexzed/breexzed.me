@@ -1,7 +1,7 @@
 ---
 title: Home
-head_title: Breexzed | Server setup, security & documentation for small teams
-description: Infrastructure engineering · Linux, Go, from the kernel up.
+head_title: Breexzed | Linux systems, Go, and infrastructure
+description: Linux systems, Go, and infrastructure.
 # The greentext: written once here, shown on the About page.
 greentext:
   - "kid from Africa big tech dreams"
@@ -16,35 +16,14 @@ greentext:
 
 # whoami?
 
-<img class="portrait" src="/assets/portrait.webp" alt="Breexzed portrait" width="132" height="132">
-
-<p id="notable-things-i-ve-done">I <a href="/offer/">set up, secure and document Linux servers for small teams</a>. I'm a self-taught infrastructure engineer with an otherworldly love for computers, building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I write programs that watch the machine run from the inside, and rebuild the technologies I find along the way. In Nov 2026 I received a 3-month open source software grant, funded by <a href="https://shaneandersen.com/">Shane Andersen</a> through the <a href="https://openresearchinstitute.org/">Open Research Institute</a>, to build a federated knowledge system on Freenet for ORI.</p>
-
+<div class="bio-row">
+<img class="portrait" src="/assets/portrait.webp" alt="Breexzed portrait" width="240" height="240">
+<div class="bio-text">
+<p id="notable-things-i-ve-done">Hi, I'm <strong>Breexzed</strong>. I'm a self-taught infrastructure engineer with an otherworldly love for computers, building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I write programs that watch the machine run from the inside, and rebuild the technologies I find along the way. I also <a href="/offer/">set up, secure and document Linux servers for small teams</a>.</p>
 <p class="contact-line">For server work, questions, or anything else: <a href="mailto:hello@breexzed.me">hello@breexzed.me</a>.</p>
-
-[Read more about who I am →](/about/)
-
-## Server work
-
-Your product runs on a server nobody really owns, or you need one built properly from day one. I make it secure, recoverable and documented, then hand it back to you.
-
-<table class="offer-table">
-<thead>
-<tr><th scope="col">Service</th><th scope="col">Time</th><th scope="col">Price</th></tr>
-</thead>
-<tbody>
-<tr><td>Health check</td><td>1–2 days</td><td>$150 / ₦120,000</td></tr>
-<tr><td>Full path (steps 1–4)</td><td>1–2 weeks</td><td>$600 / ₦480,000</td></tr>
-<tr><td>Setup from scratch</td><td>3–5 days</td><td>$700 / ₦560,000</td></tr>
-<tr><td>Ongoing support</td><td>monthly</td><td>$120/mo / ₦100,000/mo</td></tr>
-</tbody>
-</table>
-
-[A 20-minute call](mailto:hello@breexzed.me?subject=Server%20health%20check) to understand what you need and what you run today. No commitment.
-
-**Availability:** two slots open in January 2027.
-
-[What you get, and how it works →](/offer/)
+<p><a href="/about/">Read more about who I am →</a></p>
+</div>
+</div>
 
 ## Some of My Latest Posts
 
@@ -68,8 +47,6 @@ Your product runs on a server nobody really owns, or you need one built properly
 
 ## Projects {#work}
 
-What I've built, with code. Linux, Go, from the kernel up.
-
 <ul>
 <li id="nooscope"><a href="https://github.com/Open-Research-Institute/nooscope">Nooscope</a>: A toolkit of instruments to visualize and make sense of how ideas spread.</li>
 <li id="pulsed"><a href="https://github.com/breexzed/pulsed">Pulsed</a>: A Linux process monitor in Go, built from /proc up.</li>
@@ -77,13 +54,3 @@ What I've built, with code. Linux, Go, from the kernel up.
 </ul>
 
 <p class="seeall"><a href="/projects/">More projects, in detail →</a></p>
-
-## Tools
-
-<ul class="sel">
-<li><span class="t">Build with:</span> <span class="x-inline">Go · Bash · Python</span></li>
-<li><span class="t">Run on:</span> <span class="x-inline">Linux (Fedora) · KVM · QEMU · libvirt · LXD · MAAS · Docker</span></li>
-<li><span class="t">Ship with:</span> <span class="x-inline">Git · GitHub Actions</span></li>
-</ul>
-
-<p class="seeall"><a href="/setup/">My Linux setup →</a></p>

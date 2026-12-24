@@ -5,10 +5,15 @@ description: "Self-taught infrastructure engineer. I set up, secure and document
 
 # whoami?
 
-<img class="portrait" src="/assets/portrait.webp" alt="BREEXZED portrait" width="132" height="132">
-
+<div class="bio-row">
+<img class="portrait" src="/assets/portrait.webp" alt="BREEXZED portrait" width="240" height="240">
+<div class="bio-text">
+<p><strong>TL;DR</strong></p>
 {{greentext}}
-Hey there, I'm **Breexzed**. Sam, if we've worked together. I'm a self-taught infrastructure engineer with an otherworldly love for computers. Electronic devices have played a massive role in shaping my life. My dad and maternal grandfather were what people locally called "Radionics"—electronic engineers, though Radionic was the name that stuck here. My grandfather still practices to this day.
+</div>
+</div>
+
+Hey there, I'm **Breexzed**. Sam, if we've worked together. Electronic devices have played a massive role in shaping my life. My dad and maternal grandfather were what people locally called "Radionics"—electronic engineers, though Radionic was the name that stuck here. My grandfather still practices to this day.
 
 My mother used to be a teacher, her mother was a teacher, and three out of four of my mother's siblings have taught at some point in their lives. As the firstborn of her family, my mother had me in her teens. She had to drop out of the polytechnic where she was studying computer science just to raise me. She sacrificed her own path so that I could become someone, raising me as a single mother. I owe her everything.
 
@@ -16,16 +21,18 @@ I got my first real computer—far beyond the low-grade laptops I was used to—
 
 One of the earliest defining moments of my life was the first time I heard the [Blue Lantern](https://en.wikipedia.org/wiki/Blue_Lantern_Corps)'s creed:
 
-> In fearful day, in raging night,\
-> With strong hearts full, our souls ignite,\
-> When all seems lost in the War of Light,\
-> Look to the stars—for hope burns bright
+<blockquote class="creed">
+<span>In fearful day, in raging night,</span>
+<span>With strong hearts full, our souls ignite,</span>
+<span>When all seems lost in the War of Light,</span>
+<span>Look to the stars—for hope burns bright</span>
+</blockquote>
 
 I was eight. Between the [Marvel Cinematic Universe](https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe) and the [Justice League](https://en.wikipedia.org/wiki/Justice_League), those stories carved out a permanent space in me.
 
-Another defining moment was reading [*Thinking in Systems*](https://en.wikipedia.org/wiki/Thinking_In_Systems:_A_Primer) by [Donella Meadows](https://en.wikipedia.org/wiki/Donella_Meadows) at sixteen. It was the first book I ever read from cover to cover, and over time, it completely changed how I interact with the world and myself. Even before that, though, I knew I was destined for greatness.
+Another defining moment was reading [*Thinking in Systems*](https://en.wikipedia.org/wiki/Thinking_In_Systems:_A_Primer) by [Donella Meadows](https://en.wikipedia.org/wiki/Donella_Meadows) at sixteen. It was the first book I ever read from cover to cover, and over time, it completely changed how I interact with the world and myself.
 
-Not many things hold my interest. Local celebrities, fleeting trends, and pop culture don't move me—I am built beyond the constraints of my immediate environment. What I love is the machine, and everything that revolves around it: Linux, eBPF, Go, containers, the cloud, resilient communication, federated knowledge, collective intelligence, AI, human–machine coordination, and of course, raw electronics. I love these things deeply. And I love my friends and family.
+Not many things hold my interest. Local celebrities, fleeting trends, and pop culture don't move me. What I love is the machine, and everything that revolves around it: Linux, eBPF, Go, containers, the cloud, resilient communication, federated knowledge, collective intelligence, AI, human–machine coordination, and of course, raw electronics. I love these things deeply. And I love my friends and family.
 
 As much as I love the machine, I love music just as much. My mother and all four of her siblings were choristers in the local church they grew up in. I grew up listening to them back each other up, surrounded by their harmonious [acappella](https://en.wikipedia.org/wiki/A_cappella).
 

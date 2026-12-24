@@ -12,8 +12,8 @@ const CONTENT = path.join(ROOT, 'content');
 const OUT = path.join(ROOT, 'dist');
 const SITE = {
   name: 'Breexzed',
-  subtitle: 'Infrastructure engineering · Linux, Go, from the kernel up',
-  tagline: 'Infrastructure engineering · Linux, Go, from the kernel up.',
+  subtitle: 'Linux systems, Go, and infrastructure',
+  tagline: 'Linux systems, Go, and infrastructure.',
   // Primary home. Canonical links always point here, so mirrors don't compete in search.
   canonical: 'https://www.breexzed.me',
   // Where *this* build is served. Absolute URLs (cards, sitemap, feeds) use it, so a mirror
@@ -220,7 +220,7 @@ ${article ? `<article>\n${body}\n</article>` : body}
         <footer>
             <hr>
             <p>Signed: <strong>${SITE.name}</strong></p>
-            <p><small>Work with me: <a href="/offer/">Server setup, security & documentation</a> · Source: <a href="https://github.com/breexzed/breexzed.me">github.com/breexzed/breexzed.me</a> · <a href="/feed.xml">Feed</a></small></p>
+            <p><small>${rel === 'offer' ? '' : 'Work with me: <a href="/offer/">Server setup, security & documentation</a> · '}Source: <a href="https://github.com/breexzed/breexzed.me">github.com/breexzed/breexzed.me</a> · <a href="/feed.xml">Feed</a></small></p>
         </footer>
     </div>
     <script>
@@ -588,7 +588,7 @@ ${til.map((t) => `- [${t.title}](${SITE.url}/til/${t.slug}/): ${tilExcerpt(t)}`)
 ## Pages
 
 - [Home](${SITE.url}/): who I am, what I'm doing now, work (with evidence), skills, latest writing, contact
-- [Work with me](${SITE.url}/offer/): Linux server setup, hardening and documentation for small teams: steps, prices, contact
+- [Work with me](${SITE.url}/offer/): Linux server audits, hardening, and documentation for small teams: proof, rates, contact
 - [Projects](${SITE.url}/projects/): everything I've built, with code and details
 - [Writing](${SITE.url}/writing/): every post, group by year
 - [Tags](${SITE.url}/tags/): every topic

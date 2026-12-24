@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: "What I've built, with code. Linux, Go, from the kernel up."
+description: "Things I've built, with code."
 ---
 
 # Projects

@@ -93,6 +93,12 @@ h3 em { font-weight: normal; color: var(--muted-strong); }
 .projects h1 + h3 { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
 .projects h3:target { color: var(--accent); }
 .portrait { width: 132px; height: 132px; image-rendering: pixelated; border: 1px solid var(--line); margin-left: 0; margin-right: auto; }
+.bio-row { display: flex; align-items: flex-start; gap: 1.5rem; margin: 1rem 0; }
+.bio-row .portrait { width: 240px; height: 240px; flex: 0 0 240px; margin: .25rem 0 0; }
+.bio-text p:first-child { margin-top: 0; }
+.bio-text p:last-child { margin-bottom: 0; }
+.bio-text .greentext { margin: .35rem 0 0; }
+@media (max-width: 600px) { .bio-row { flex-direction: column; gap: 1rem; } .bio-row .portrait { width: 156px; height: 156px; flex: 0 0 auto; margin: 0; } }
 
 /* Home selections: one-line items that follow each other tightly, hairline only where a row ends. */
 .sel { margin: 0 0 .4rem; padding: 0; list-style: none; }
@@ -117,6 +123,11 @@ ul li { margin-bottom: 10px; }
 .greentext span:nth-child(5) { opacity: .85; } .greentext span:nth-child(6) { opacity: .91; }
 .greentext span:nth-child(7) { opacity: .96; }
 .greentext span:last-child { opacity: 1; color: var(--accent); font-weight: bold; }
+
+/* Blue Lantern creed on About: quiet blue left bar, brightens on the last line. */
+.creed { margin: 1.5rem 0; padding: 1rem 1.4rem; border-left: 2px solid #61afef; background: rgba(97, 175, 239, .05); border-radius: 0 8px 8px 0; font-style: italic; line-height: 1.75; }
+.creed span { display: block; color: var(--text); opacity: .82; }
+.creed span:last-child { opacity: 1; color: #8cc4ff; font-style: normal; font-weight: 600; margin-top: .2rem; }
 
 /* Off-mainstream contacts: present, linkable, deliberately quiet. */
 .elsewhere { font-size: .85em; opacity: .55; }
