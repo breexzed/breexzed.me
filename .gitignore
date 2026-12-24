@@ -1,5 +1,2 @@
 node_modules/
 dist/
-# local reference notes and backups; not part of the site
-notes/
-scratchpad/
