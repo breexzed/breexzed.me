@@ -201,6 +201,7 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
                 <a href="/projects/">Projects</a>
                 <a href="/writing/">Writing</a>
                 <a href="/til/">TILs</a>
+                <a href="/people/">People</a>
                 <a href="/about/">About</a>
             </nav>
             <div class="site-social">
@@ -464,7 +465,7 @@ const vars = {
   til_list: til.map((t) => `- [${t.title}](/til/${t.slug}/) — ${fmtDate(t.date)}`).join('\n'),
 };
 const standaloneDocs = new Map();
-for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects'], ['manifesto.md', 'manifesto'], ['case-study-ori.md', 'case-study/ori-talk-server']]) {
+for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects'], ['people.md', 'people'], ['manifesto.md', 'manifesto'], ['case-study-ori.md', 'case-study/ori-talk-server']]) {
   const { data, content } = matter(fs.readFileSync(path.join(CONTENT, file), 'utf8'));
   const md = content.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? `{{${k}}}`);
   const description = data.description || summarize(md);
@@ -552,7 +553,7 @@ ${e.categories.map((t) => `    <category term="${xml(t)}"/>`).join('\n')}
 `);
 
 // --- discovery files: sitemap, robots, llms ------------------------------
-const pages = ['', 'offer', 'projects', 'writing', 'til', 'about', 'manifesto', 'setup', 'tags', 'case-study/ori-talk-server',
+const pages = ['', 'offer', 'projects', 'writing', 'til', 'people', 'about', 'manifesto', 'setup', 'tags', 'case-study/ori-talk-server',
   ...[...tagIndex.keys()].map((s) => `tags/${s}`), ...years,
   ...posts.map((p) => `writing/${p.slug}`),
   ...til.map((t) => `til/${t.slug}`), ...[...tilTagIndex.keys()].map((s) => `til/tags/${s}`)];
@@ -591,6 +592,7 @@ ${til.map((t) => `- [${t.title}](${SITE.url}/til/${t.slug}/): ${tilExcerpt(t)}`)
 - [Work with me](${SITE.url}/offer/): Linux server audits, hardening, and documentation for small teams: proof, rates, contact
 - [Projects](${SITE.url}/projects/): everything I've built, with code and details
 - [Writing](${SITE.url}/writing/): every post, group by year
+- [People](${SITE.url}/people/): people I find interesting
 - [Tags](${SITE.url}/tags/): every topic
 - [Case study: ORI talk server security audit](${SITE.url}/case-study/ori-talk-server/): 11 issues found, high-risk fixed same day, report and runbook handed over
 - [About](${SITE.url}/about/): whoami
