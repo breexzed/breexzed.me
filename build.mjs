@@ -221,7 +221,7 @@ ${article ? `<article>\n${body}\n</article>` : body}
         <footer>
             <hr>
             <p>Signed: <strong>${SITE.name}</strong></p>
-            <p><small>${rel === 'offer' ? '' : 'Work with me: <a href="/offer/">Server setup, security & documentation</a> · '}Source: <a href="https://github.com/breexzed/breexzed.me">github.com/breexzed/breexzed.me</a> · <a href="/feed.xml">Feed</a></small></p>
+            <p><small>${rel === 'offer' ? '' : 'Work with me: <a href="/offer/">Server setup, security & documentation</a><br>'}Source: <a href="https://github.com/breexzed/breexzed.me">github.com/breexzed/breexzed.me</a> · <a href="/feed.xml">Feed</a></small></p>
         </footer>
     </div>
     <script>

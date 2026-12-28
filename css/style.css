@@ -53,13 +53,18 @@ hr { border-color: var(--accent); }
 .skip:focus { left: 0; }
 
 /* Nav + social: spaced out across the column, hairline below each (synthesis.to). */
-nav { display: flex; flex-wrap: wrap; justify-content: space-evenly; row-gap: 8px; margin: 18px 0 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.site-social { display: flex; flex-wrap: wrap; justify-content: space-evenly; row-gap: 8px; margin: -4px 0 24px; padding: 8px 0 10px; border-bottom: 1px solid var(--line-soft); font-size: .95em; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 8px 16px; margin: 18px 0 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.site-social { display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 8px 14px; margin: -4px 0 24px; padding: 8px 0 10px; border-bottom: 1px solid var(--line-soft); font-size: .95em; }
 .site-social > span { color: var(--muted-dim); }
 .site-social a { text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 6px; }
 .site-social .icon { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; flex: 0 0 18px; }
 .site-social .icon svg { display: block; width: 18px; height: 18px; max-width: 18px; max-height: 18px; fill: currentColor; }
-@media (max-width: 640px) { .site-social a { gap: 0; } .site-social .label { display: none; } }
+@media (max-width: 640px) {
+    nav { justify-content: center; gap: 8px 16px; font-size: .92em; margin: 12px 0 8px; padding: 6px 0 8px; }
+    .site-social { justify-content: center; gap: 6px 16px; margin: -4px 0 18px; padding: 4px 0 6px; }
+    .site-social > span, .site-social .label { display: none; }
+    .site-social a { gap: 0; padding: 6px; }
+}
 pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; }
 
 img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
@@ -71,8 +76,8 @@ pre code { overflow-wrap: normal; }
 /* Display type: Departure Mono (subset), 11px grid, single weight. Prose is IBM Plex Sans (above). */
 @font-face { font-family: 'Departure Mono'; src: url('/fonts/departure-mono/DepartureMono-Regular.woff2') format('woff2'); font-display: swap; }
 h1, h2 { font-family: 'Departure Mono', monospace; font-weight: 400; }
-.site-head { position: relative; display: flex; justify-content: center; }
-.site-head .theme-toggle { position: absolute; right: 0; top: 4px; }
+.site-head { position: relative; display: flex; justify-content: center; align-items: center; padding: 0 36px; }
+.site-head .theme-toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 header .site-name { font-family: 'Departure Mono', monospace; margin: 0; font-size: 44px; line-height: 1.1; text-align: center; }
 header .subtitle { text-align: center; text-wrap: balance; }
 main h1 { font-size: 33px; line-height: 1.2; }
@@ -135,10 +140,13 @@ ul li { margin-bottom: 10px; }
 /* Phones: smaller type and list indent. Last in the file so it overrides the desktop sizes above. */
 @media (max-width: 600px) {
     body { font-size: 16px; line-height: 1.5; }
-    header .site-name { font-size: 34px; }
+    header .site-name { font-size: 32px; }
+    header .subtitle { font-size: .92em; margin: .4rem 0 0; }
     main h1 { font-size: 26px; }
     h2 { font-size: 19px; }
     ul, ol { padding-left: 1.25rem; }
+    pre { padding: .75rem; font-size: .82em; }
+    .home h3, .projects h3 { margin-top: 1.75rem; }
     .sel .m { display: block; margin-left: 0; }
 }
 
