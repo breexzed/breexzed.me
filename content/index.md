@@ -17,7 +17,7 @@ greentext:
 # whoami?
 
 <div class="bio-row">
-<img class="portrait" src="/assets/portrait.webp" alt="Breexzed portrait" width="240" height="240">
+<img class="portrait" src="/assets/portrait-plum.webp" data-dark="/assets/portrait.webp" alt="Breexzed portrait" width="240" height="240">
 <div class="bio-text">
 <p id="notable-things-i-ve-done">Hi, I'm <strong>Breexzed</strong>. I'm a self-taught infrastructure engineer with an otherworldly love for computers, building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I write programs that watch the machine run from the inside, and rebuild the technologies I find along the way. I also <a href="/offer/">set up, secure and document Linux servers for small teams</a>.</p>
 <p class="contact-line">For server work, questions, or anything else: <a href="mailto:hello@breexzed.me">hello@breexzed.me</a>.</p>

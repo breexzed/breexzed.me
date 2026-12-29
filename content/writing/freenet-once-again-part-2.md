@@ -15,7 +15,7 @@ Since Part 1 of this post, I've made 3 contributions to [Noöscope](https://gith
 
 I worked on [collectors](#g-collector) — basically, scrapers that collect public posts from platforms like X (via the Community Archive) and Substack. I worked on making "[lenses](#g-lens)" run in the browser. Lenses are the different ways scraped datasets from collectors can be viewed to facilitate a specific kind of interpretation, like a map of replies or word counts across essays. I also stood up a small shared server so people don't have to scrape the same conversations over and over. You can try Noöscope yourself [here](https://openresearchinstitute.org/nooscope/).
 
-![13,330 Community Archive posts viewed through Noöscope's map lens](/assets/nooscope-ca-map.png)
+![13,330 Community Archive posts viewed through Noöscope's map lens](/assets/nooscope-ca-map.webp)
 
 But what's the point? Some of you may be wondering. Why do we need to scrape data from these platforms for some bigger purpose other than just consuming it, which can already be done on the platform itself?
 
@@ -107,15 +107,15 @@ Running the program is step one; knowing your peer actually found other peers is
 
 1. **In your browser:** open `http://127.0.0.1:7509/`. You should see a green `Connected to … peers` status bar along with how many ring peers and contracts your machine is participating in:
 
-![Freenet local peer connection status showing 14 connected peers and 75 hosted contracts](/assets/freenet-connection-status.png)
+![Freenet local peer connection status showing 14 connected peers and 75 hosted contracts](/assets/freenet-connection-status.webp)
 
 Just below that is a live ring of the peers and contracts your machine is connected to:
 
-![Your local Freenet peer connected to other peers and contracts on the network](/assets/freenet-network-peers.png)
+![Your local Freenet peer connected to other peers and contracts on the network](/assets/freenet-network-peers.webp)
 
 Scroll down on the same dashboard and you'll also see live Freenet apps you can try right away (like River Chat, Atlas, and Freenet Mail), along with a place to review or revoke any permissions you grant them:
 
-![Freenet links and app permissions panel on the local dashboard](/assets/freenet-links-apps.png)
+![Freenet links and app permissions panel on the local dashboard](/assets/freenet-links-apps.webp)
 
 2. **In the terminal (optional, for Linux / curious users):** `freenet service status` should show `Active: active (running)`, and `freenet service logs` should show lines like these:
 

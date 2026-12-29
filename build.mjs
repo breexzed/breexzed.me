@@ -25,7 +25,7 @@ const SITE = {
 // Sub-path the site is served under: '' on breexzed.me, '/<repo>' on a GitHub Pages project site.
 // Pages and content are written with root-relative links ("/writing/"); withBase() prefixes them.
 const BASE = (process.env.BASE || '').replace(/\/+$/, '');
-const withBase = (html) => BASE ? html.replace(/(href="|src="|url\(')\/(?!\/)/g, `$1${BASE}/`) : html;
+const withBase = (html) => BASE ? html.replace(/(href="|src="|data-dark="|url\(')\/(?!\/)/g, `$1${BASE}/`) : html;
 
 // First real paragraph of a markdown body, flattened to ~160 chars, for preview descriptions.
 const summarize = (md) => {
@@ -74,7 +74,7 @@ const PERSON = {
   '@id': `${SITE.canonical}/#person`,
   name: SITE.name,
   url: `${SITE.canonical}/`,
-  image: `${SITE.canonical}/assets/portrait.webp`,
+  image: `${SITE.canonical}/assets/portrait-plum.webp`,
   jobTitle: 'Infrastructure engineer',
   email: 'hello@breexzed.me',
   description: SITE.tagline,
@@ -153,7 +153,7 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
     <link rel="alternate" hreflang="en" href="${canonical}">
     <link rel="alternate" hreflang="x-default" href="${canonical}">
     ${md ? `<link rel="alternate" type="text/markdown" href="${mdPath(rel)}">\n    ` : ''}<link rel="me" href="https://www.linkedin.com/in/breexzed/">
-    <meta name="theme-color" content="#4fd66b">
+    <meta name="theme-color" content="#1b121c">
     <meta name="color-scheme" content="dark">
     <meta property="og:type" content="${type}">
     <meta property="og:site_name" content="${SITE.name}">
@@ -179,9 +179,12 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
     <link rel="preload" href="/fonts/ibm-plex/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
         let saved = null;
         try { saved = localStorage.getItem('breexzed-theme'); } catch {}
-        if (saved === 'one-dark' || (!saved && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.dataset.theme = 'one-dark';
+        const valid = ['plum-dark', 'terminal-dark', 'one-dark', 'plum-light'];
+        if (valid.includes(saved) && saved !== 'plum-dark') root.dataset.theme = saved;
       })();
     </script>
     <style>${CSS}</style>
@@ -192,25 +195,30 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
         <header>
             <div class="site-head">
                 <p class="site-name"><a href="/">${SITE.name}</a></p>
-                <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to One Dark theme" title="Switch to One Dark theme"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/></svg></button>
+                <div class="head-controls">
+                    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Toggle navigation menu">Menu</button>
+                    <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/></svg><span class="theme-idx">1/4</span></button>
+                </div>
             </div>
-            <p class="subtitle">${esc(SITE.subtitle)}</p>
-            <nav class="site-nav" aria-label="Main">
-                <a href="/">Home</a>
-                <a href="/offer/" class="cta">Server work</a>
-                <a href="/projects/">Projects</a>
-                <a href="/writing/">Writing</a>
-                <a href="/til/">TILs</a>
-                <a href="/people/">People</a>
-                <a href="/about/">About</a>
-            </nav>
-            <div class="site-social">
-                <span>Find me:</span>
-                <a href="https://github.com/breexzed" aria-label="GitHub"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="label">GitHub</span></a>
-                <a href="https://x.com/breexzed_" aria-label="X"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span><span class="label">X</span></a>
-                <a href="https://www.linkedin.com/in/breexzed/" rel="me" aria-label="LinkedIn"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="label">LinkedIn</span></a>
-                <a href="https://codeberg.org/Breexzed" rel="me" aria-label="Codeberg"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747z"/></svg></span><span class="label">Codeberg</span></a>
-                <a href="/feed.xml" aria-label="RSS"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></svg></span><span class="label">RSS</span></a>
+            <div id="site-menu" class="site-menu">
+                <p class="subtitle">${esc(SITE.subtitle)}</p>
+                <nav class="site-nav" aria-label="Main">
+                    <a href="/">Home</a>
+                    <a href="/offer/" class="cta">Server work</a>
+                    <a href="/projects/">Projects</a>
+                    <a href="/writing/">Writing</a>
+                    <a href="/til/">TILs</a>
+                    <a href="/people/">People</a>
+                    <a href="/about/">About</a>
+                </nav>
+                <div class="site-social">
+                    <span>Find me:</span>
+                    <a href="https://github.com/breexzed" aria-label="GitHub"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="label">GitHub</span></a>
+                    <a href="https://x.com/breexzed_" aria-label="X"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span><span class="label">X</span></a>
+                    <a href="https://www.linkedin.com/in/breexzed/" rel="me" aria-label="LinkedIn"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="label">LinkedIn</span></a>
+                    <a href="https://codeberg.org/Breexzed" rel="me" aria-label="Codeberg"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747z"/></svg></span><span class="label">Codeberg</span></a>
+                    <a href="/feed.xml" aria-label="RSS"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></svg></span><span class="label">RSS</span></a>
+                </div>
             </div>
         </header>
 
@@ -229,31 +237,52 @@ ${article ? `<article>\n${body}\n</article>` : body}
         const key = 'breexzed-theme';
         const root = document.documentElement;
         const button = document.querySelector('.theme-toggle');
-        if (!button) return;
-        const light = matchMedia('(prefers-color-scheme: light)');
-        const savedTheme = () => { try { return localStorage.getItem(key); } catch { return null; } };
-        const sync = () => {
-          const on = root.dataset.theme === 'one-dark';
-          const label = on ? 'Switch to default theme' : 'Switch to One Dark theme';
-          button.setAttribute('aria-pressed', String(on));
-          button.setAttribute('aria-label', label);
-          button.title = label;
-        };
-        const applySystem = () => {
+        const themes = ['plum-dark', 'terminal-dark', 'one-dark', 'plum-light'];
+        const names = { 'plum-dark': 'Dark Plum', 'terminal-dark': 'Terminal Dark', 'one-dark': 'One Dark', 'plum-light': 'Light Lavender' };
+        if (button) {
+          const savedTheme = () => { try { return localStorage.getItem(key); } catch { return null; } };
+          const current = () => themes.includes(root.dataset.theme) ? root.dataset.theme : 'plum-dark';
+          const idxEl = button.querySelector('.theme-idx');
+          const sync = () => {
+            const cur = current();
+            const i = themes.indexOf(cur);
+            const next = themes[(i + 1) % themes.length];
+            const label = 'Theme: ' + names[cur] + ' (' + (i + 1) + '/' + themes.length + ', switch to ' + names[next] + ')';
+            button.setAttribute('aria-label', label);
+            button.title = label;
+            if (idxEl) idxEl.textContent = (i + 1) + '/' + themes.length;
+          };
+          const portraits = document.querySelectorAll('img.portrait[data-dark]');
+          const apply = (t) => {
+            if (t === 'plum-dark') delete root.dataset.theme;
+            else root.dataset.theme = t;
+            const useDark = t === 'terminal-dark' || t === 'one-dark';
+            portraits.forEach((img) => {
+              if (!img.dataset.base) img.dataset.base = img.src;
+              img.src = useDark ? img.dataset.dark : img.dataset.base;
+            });
+            sync();
+          };
           const saved = savedTheme();
-          if (saved === 'one-dark' || (!saved && light.matches)) root.dataset.theme = 'one-dark';
-          else delete root.dataset.theme;
-          sync();
-        };
-        button.addEventListener('click', () => {
-          const on = root.dataset.theme === 'one-dark';
-          try { localStorage.setItem(key, on ? 'default' : 'one-dark'); } catch {}
-          if (on) delete root.dataset.theme;
-          else root.dataset.theme = 'one-dark';
-          sync();
-        });
-        if (light.addEventListener) light.addEventListener('change', () => { if (!savedTheme()) applySystem(); });
-        applySystem();
+          apply(themes.includes(saved) ? saved : 'plum-dark');
+          button.addEventListener('click', () => {
+            const next = themes[(themes.indexOf(current()) + 1) % themes.length];
+            try { localStorage.setItem(key, next); } catch {}
+            apply(next);
+          });
+        }
+        const menuBtn = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('site-menu');
+        if (menuBtn && menu) {
+          const setOpen = (open) => {
+            menu.classList.toggle('is-open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.textContent = open ? 'Close' : 'Menu';
+          };
+          menuBtn.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+          menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+          document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); } });
+        }
       })();
     </script>
 </body>

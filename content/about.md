@@ -6,7 +6,7 @@ description: "Self-taught infrastructure engineer. I set up, secure and document
 # whoami?
 
 <div class="bio-row">
-<img class="portrait" src="/assets/portrait.webp" alt="BREEXZED portrait" width="240" height="240">
+<img class="portrait" src="/assets/portrait-plum.webp" data-dark="/assets/portrait.webp" alt="BREEXZED portrait" width="240" height="240">
 <div class="bio-text">
 <p><strong>TL;DR</strong></p>
 {{greentext}}
@@ -52,14 +52,17 @@ I'm also fascinated by the idea of [memetics](https://en.wikipedia.org/wiki/Meme
 
 During my childhood and teenage years, wandering through Wikipedia led me to ideas that shaped who I am becoming. One of those is philosophy. Today, I practice pseudo-meta-thinking as often as I can—it is one of the primary ways I'm able to debug my perception and self-integrate.
 
-```console
-breexzed@self:~$ whoami
-breexzed
-breexzed@self:~$ readlink /proc/self   # ask the machine who is asking
-178878
-breexzed@self:~$ readlink /proc/self   # ask again
-178879
-# same question, new answer: whoever asks has already changed
-```
+<figure class="crt-wrap">
+<div class="crt-stage">
+<img src="/assets/whoami-crt.webp" alt="Retro pixel CRT terminal displaying whoami and readlink /proc/self" width="720" height="570" loading="lazy" decoding="async">
+<pre class="crt-screen"><code><span class="ps1">$ </span><span class="cmd">whoami</span>
+<span class="out">breexzed</span>
+<span class="ps1">$ </span><span class="cmd">readlink /proc/self</span>
+<span class="out">178878</span>
+<span class="ps1">$ </span><span class="cmd">readlink /proc/self</span>
+<span class="out">178879</span><span class="crt-cur" aria-hidden="true"></span></code></pre>
+</div>
+<figcaption>same question, new answer: whoever asks has already changed</figcaption>
+</figure>
 
 [Read the Breexzed manifesto](/manifesto/)

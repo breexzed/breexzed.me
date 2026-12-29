@@ -75,14 +75,13 @@ export function ensureCards() {
   return pending.length;
 }
 
-// CLI (`npm run cards`): force-render home + every opted-in post.
+// CLI (`npm run cards`): force-render every opted-in post card (home.png is a custom static image).
 export function renderAllCards() {
   if (!chromeAvailable()) {
     console.error(`cards: Chromium not found (set CHROME to its path)`);
     process.exitCode = 1;
     return;
   }
-  render({ v: 'story' }, path.join(OUT, 'home.png'));
   const manifest = {};
   for (const p of optedInPosts()) {
     render({ v: 'field', title: p.title, formula: p.formula, path: `/writing/${p.slug}` }, postCardPath(p.slug));
