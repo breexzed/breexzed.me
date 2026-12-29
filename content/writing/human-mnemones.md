@@ -14,9 +14,7 @@ excerpt: >-
   States and Semantics. These are two concepts I've come to identify as the
   building blocks of all human interaction.
 tags:
-  - memetics
-  - freenet
-  - ori
+  - media theory
 children: []
 connects: []
 ---

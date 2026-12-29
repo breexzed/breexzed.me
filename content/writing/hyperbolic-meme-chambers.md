@@ -14,9 +14,7 @@ excerpt: >-
   implementation concerns plummeting there’s only one reason things haven’t
   exploded: the uneven distribution of human capacity to reason.
 tags:
-  - memetics
-  - attention
-  - ori
+  - media theory
 children: []
 connects: []
 ---

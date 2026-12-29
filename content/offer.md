@@ -6,6 +6,8 @@ description: Linux server audits, hardening, and documentation for small teams.
 
 # Server work
 
+![Pixel illustration of a Linux server rack with security lock, shield, and runbook](/assets/server-work.webp)
+
 I audit, harden, or set up Linux servers from scratch for small teams.
 
 When I'm done, you get a plain-English operating manual so your team can run the server without calling me. Then I hand it back and remove my own access.

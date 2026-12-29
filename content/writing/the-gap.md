@@ -11,10 +11,7 @@ parent: root
 depth: 1
 domain: writing
 tags:
-  - acceleration
-  - cognition
-  - technology
-  - reflection
+  - personal
 children: []
 connects: []
 ---

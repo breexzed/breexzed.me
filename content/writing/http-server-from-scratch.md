@@ -13,11 +13,7 @@ depth: 1
 domain: systems
 visual: /assets/http-server-roadmap.svg
 tags:
-  - project
-  - go
-  - http
-  - learning
-  - systems
+  - programming
 children:
   - stage_01_http_server
 connects: []

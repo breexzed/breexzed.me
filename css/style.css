@@ -30,21 +30,6 @@
     --cmd: #fff;
     --creed: #2ea043;
 }
-:root[data-theme="one-dark"] {
-    color-scheme: dark;
-    --bg: #282c34;
-    --text: #abb2bf;
-    --accent: #61afef;
-    --code-bg: #21252b;
-    --line: #3e4452;
-    --line-soft: #2c313c;
-    --muted: #7f848e;
-    --muted-strong: #7f848e;
-    --muted-dim: #7f848e;
-    --table-line: #3e4452;
-    --cmd: #abb2bf;
-    --creed: #61afef;
-}
 :root[data-theme="plum-light"] {
     color-scheme: light;
     --bg: #f0ebf1;
@@ -141,6 +126,10 @@ ul li { margin-bottom: 10px; }
 .sel .x { display: block; color: var(--muted); font-size: .95em; margin: .2rem 0; }
 .sel .m { display: inline-block; font-style: italic; color: var(--muted-strong); margin-left: .5rem; }
 .seeall { font-size: .92em; }
+.tag-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1.4rem; }
+.tag-pill { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .78em; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--muted); transition: border-color .12s ease, color .12s ease; }
+.tag-pill:hover { border-color: var(--accent); color: var(--accent); }
+.tag-pill.is-active { border-color: var(--accent); color: var(--bg); background: var(--accent); font-weight: 600; }
 .contact-line { font-size: 1em; }
 
 /* Greentext ramp: brightens line by line, lands on the last. */

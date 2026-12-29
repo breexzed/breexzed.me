@@ -14,10 +14,8 @@ excerpt: >-
   I've come to observe that AI is only as helpful as the level of understanding
   you have of the thing you want it to do.
 tags:
-  - learning
-  - ai
+  - personal
   - linux
-  - observability
 children: []
 connects: []
 ---

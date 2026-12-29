@@ -18,10 +18,8 @@ excerpt: >-
   and — most importantly — avoid premature disclosure. Because premature
   disclosure defeats the whole purpose.
 tags:
-  - learning
-  - documentation
+  - personal
   - programming
-  - capability
 children: []
 connects: []
 ---

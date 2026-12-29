@@ -183,7 +183,7 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
         root.classList.add('js');
         let saved = null;
         try { saved = localStorage.getItem('breexzed-theme'); } catch {}
-        const valid = ['plum-dark', 'terminal-dark', 'one-dark', 'plum-light'];
+        const valid = ['plum-dark', 'terminal-dark', 'plum-light'];
         if (valid.includes(saved) && saved !== 'plum-dark') root.dataset.theme = saved;
       })();
     </script>
@@ -197,7 +197,7 @@ function page({ title, headTitle, description, body, cls = '', rel = '', type = 
                 <p class="site-name"><a href="/">${SITE.name}</a></p>
                 <div class="head-controls">
                     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Toggle navigation menu">Menu</button>
-                    <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/></svg><span class="theme-idx">1/4</span></button>
+                    <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/></svg><span class="theme-idx">1/3</span></button>
                 </div>
             </div>
             <div id="site-menu" class="site-menu">
@@ -237,8 +237,8 @@ ${article ? `<article>\n${body}\n</article>` : body}
         const key = 'breexzed-theme';
         const root = document.documentElement;
         const button = document.querySelector('.theme-toggle');
-        const themes = ['plum-dark', 'terminal-dark', 'one-dark', 'plum-light'];
-        const names = { 'plum-dark': 'Dark Plum', 'terminal-dark': 'Terminal Dark', 'one-dark': 'One Dark', 'plum-light': 'Light Lavender' };
+        const themes = ['plum-dark', 'terminal-dark', 'plum-light'];
+        const names = { 'plum-dark': 'Dark Plum', 'terminal-dark': 'Terminal Dark', 'plum-light': 'Light Lavender' };
         if (button) {
           const savedTheme = () => { try { return localStorage.getItem(key); } catch { return null; } };
           const current = () => themes.includes(root.dataset.theme) ? root.dataset.theme : 'plum-dark';
@@ -256,7 +256,7 @@ ${article ? `<article>\n${body}\n</article>` : body}
           const apply = (t) => {
             if (t === 'plum-dark') delete root.dataset.theme;
             else root.dataset.theme = t;
-            const useDark = t === 'terminal-dark' || t === 'one-dark';
+            const useDark = t === 'terminal-dark';
             portraits.forEach((img) => {
               if (!img.dataset.base) img.dataset.base = img.src;
               img.src = useDark ? img.dataset.dark : img.dataset.base;
@@ -403,8 +403,10 @@ for (const p of posts) {
   }), mdDoc({ title: p.data.title, rel: `writing/${p.slug}`, description, date: p.date, updated: p.data.updated ? String(p.data.updated) : '', tags: p.data.tags || [], body: md }));
 }
 
-// archive, grouped by year, with excerpts and an RSS link
-let archiveHtml = '<h1>Writing</h1>\n';
+// archive, grouped by year, with excerpts and a tag filter bar
+const sortedTags = [...tagIndex].sort((a, b) => b[1].items.length - a[1].items.length || a[0].localeCompare(b[0]));
+const tagBarHtml = (activeSlug = '') => `<div class="tag-bar" aria-label="Filter by tag"><a class="tag-pill${activeSlug ? '' : ' is-active'}" href="/writing/"${activeSlug ? '' : ' aria-current="page"'}>all</a>${sortedTags.map(([slug, { name }]) => `<a class="tag-pill${slug === activeSlug ? ' is-active' : ''}" href="/tags/${slug}/"${slug === activeSlug ? ' aria-current="page"' : ''}>#${esc(name)}</a>`).join('')}</div>\n`;
+let archiveHtml = `<h1>Writing</h1>\n${tagBarHtml()}`;
 for (const y of years) {
   const yp = topLevel.filter((p) => p.date.startsWith(y));
   archiveHtml += `<h2 id="${y}">${y}</h2>\n<ul class="sel">\n${yp.map((p) => postItemHtml(p) + childrenOf(p).map(postItemHtml).join('')).join('\n')}\n</ul>\n`;
@@ -423,7 +425,7 @@ write('writing', page({
 // tags index + tag pages
 for (const [slug, { name, items }] of tagIndex) {
   const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
-  const body = `<h1>${esc(name)}</h1>\n<p>${sorted.length} post${sorted.length === 1 ? '' : 's'} tagged <code>${esc(name)}</code>.</p>\n<ul class="sel">\n${sorted.map(postItemHtml).join('\n')}\n</ul>\n<p class="seeall"><a href="/tags/">All tags →</a></p>`;
+  const body = `<h1>Writing</h1>\n${tagBarHtml(slug)}<p>${sorted.length} post${sorted.length === 1 ? '' : 's'} tagged <code>${esc(name)}</code>.</p>\n<ul class="sel">\n${sorted.map(postItemHtml).join('\n')}\n</ul>\n<p class="seeall"><a href="/writing/">All writing →</a></p>`;
   write(`tags/${slug}`, page({
     title: `Tagged: ${name}`, description: `Posts tagged ${name} by ${SITE.name}.`,
     body, rel: `tags/${slug}`,

@@ -13,11 +13,7 @@ depth: 2
 domain: systems
 excerpt: "The first stage is to make something exist: a small Go server that can receive an HTTP request and answer it."
 tags:
-  - project
-  - go
-  - http
-  - stage-01
-  - learning
+  - programming
 children: []
 connects: []
 ---

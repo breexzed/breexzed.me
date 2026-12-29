@@ -1,6 +1,6 @@
 ---
 title: Freenet Once Again (Part 2)
-tags: [decentralization, memetics, information, freenet, ori]
+tags: [media theory, programming]
 excerpt: What building a shared observatory taught me about single-server limits — and how to run a Freenet peer yourself.
 description: A ground for an observatory.
 date: 2026-12-18

@@ -10,9 +10,7 @@ depth: 1
 domain: systems
 tags:
   - linux
-  - ssh
   - security
-  - observability
 children: []
 connects: []
 ---
