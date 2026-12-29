@@ -632,38 +632,22 @@ ${pages.map((rel) => `  <url><loc>${SITE.url}/${rel ? rel + '/' : ''}</loc><last
 `);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
-// llms.txt (llmstxt.org shape): what this is, where things are. llms-full.txt: every post's text.
+// llms.txt (llmstxt.org shape): authored in content/llms.md so the thesis stays editable in Obsidian.
+// llms-full.txt: every post and standalone page's full text.
 const postLine = (p) => `- [${p.data.title}](${SITE.url}${url(p)}): ${p.data.excerpt ? summarize(p.data.excerpt) : summarize(p.content)}`;
-fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${SITE.name}
-
-> ${SITE.tagline} Personal site: writing, build logs, and work. Static HTML, one page per post.
-
-Every page and post has a clean Markdown copy: add \`.md\` to the page URL (for example ${SITE.url}/writing/server-audit.md). The HTML page is canonical.
-
-## Writing
-
-${topLevel.flatMap((p) => [postLine(p), ...childrenOf(p).map((k) => '  ' + postLine(k))]).join('\n')}
-
-## TILs
-
-- [TILs](${SITE.url}/til/): one page per fix from the Linux setup log
-${til.map((t) => `- [${t.title}](${SITE.url}/til/${t.slug}/): ${tilExcerpt(t)}`).join('\n')}
-
-## Pages
-
-- [Home](${SITE.url}/): who I am, what I'm doing now, work (with evidence), skills, latest writing, contact
-- [Work with me](${SITE.url}/offer/): Linux server audits, hardening, and documentation for small teams: proof, rates, contact
-- [Projects](${SITE.url}/projects/): everything I've built, with code and details
-- [Writing](${SITE.url}/writing/): every post, group by year
-- [People](${SITE.url}/people/): people I find interesting
-- [Tags](${SITE.url}/tags/): every topic
-- [Case study: ORI talk server security audit](${SITE.url}/case-study/ori-talk-server/): 11 issues found, high-risk fixed same day, report and runbook handed over
-- [About](${SITE.url}/about/): whoami
-- [Now](${SITE.url}/now/): what I'm working on right now
-- [Linux setup](${SITE.url}/setup/): Fedora 44 with a Hyprland desktop built from parts of Omarchy
-- [Full text of all posts](${SITE.url}/llms-full.txt)
-- [Atom feed](${SITE.url}/feed.xml)
-`);
+const llmsVars = {
+  writing: topLevel.flatMap((p) => [postLine(p), ...childrenOf(p).map((k) => '  ' + postLine(k))]).join('\n'),
+  tils: til.length
+    ? `## TILs\n\n- [TILs](${SITE.url}/til/): small fixes from running Linux daily\n${til.map((t) => `- [${t.title}](${SITE.url}/til/${t.slug}/): ${tilExcerpt(t)}`).join('\n')}`
+    : '',
+};
+const llmsRaw = matter(fs.readFileSync(path.join(CONTENT, 'llms.md'), 'utf8')).content.trim();
+const llmsTxt = llmsRaw
+  .replaceAll(SITE.canonical, SITE.url)
+  .replace(/\{\{(\w+)\}\}/g, (_, k) => llmsVars[k] ?? `{{${k}}}`)
+  .replace(/\n{3,}/g, '\n\n')
+  .trim() + '\n';
+fs.writeFileSync(path.join(OUT, 'llms.txt'), llmsTxt);
 fs.writeFileSync(path.join(OUT, 'llms-full.txt'), [...posts.map((p) =>
   `# ${p.data.title}\n\nURL: ${SITE.url}${url(p)}\nDate: ${p.date}\n\n${p.content.trim()}\n`), ...til.map((t) =>
   `# ${t.title}\n\nURL: ${SITE.url}/til/${t.slug}/\nDate: ${t.date}\n\n${t.body}\n`), ...[...standaloneDocs].map(([rel, { title, md }]) =>
@@ -683,6 +667,10 @@ for (const p of posts) {
 for (const [src, dest] of redirects) {
   if (!src.endsWith('/') && !/\.[a-z]+$/.test(src)) problems.push(`vercel.json: source ${src} needs a trailing slash (trailingSlash:true)`);
   if (!exists(dest)) problems.push(`vercel.json: ${src} -> ${dest}, which is not in dist/`);
+}
+for (const m of llmsTxt.matchAll(new RegExp(SITE.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(/[^)\\s`]+)', 'g'))) {
+  const relPath = m[1].replace(/[.,;]+$/, '');
+  if (!exists(relPath)) problems.push(`llms.md: ${SITE.url}${relPath} is not in dist/`);
 }
 const builtHome = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
 for (const id of ['work', 'pulsed', 'svcstat', 'notable-things-i-ve-done'])
