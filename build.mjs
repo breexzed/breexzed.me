@@ -386,7 +386,8 @@ for (const p of posts) {
 }
 
 // --- TILs: one file per fix under content/til/ ------------------------------
-const til = fs.readdirSync(path.join(CONTENT, 'til'))
+const tilDir = path.join(CONTENT, 'til');
+const til = (fs.existsSync(tilDir) ? fs.readdirSync(tilDir) : [])
   .filter((f) => f.endsWith('.md'))
   .map((f) => {
     const { data, content } = matter(fs.readFileSync(path.join(CONTENT, 'til', f), 'utf8'));
@@ -512,11 +513,11 @@ write('til', page({
   rel: 'til',
   title: 'TILs',
   description: tilDesc,
-  body: `<h1>TILs</h1>\n<p>Small fixes from running Linux daily. Each one also lives in the <a href="/setup/">Linux setup log</a>.</p>\n<ul class="sel">\n${til.map(tilItemHtml).join('\n')}\n</ul>`,
+  body: `<h1>TILs</h1>\n<p>Small fixes from running Linux daily. Each one also lives in the <a href="/setup/">Linux setup log</a>.</p>\n${til.length ? `<ul class="sel">\n${til.map(tilItemHtml).join('\n')}\n</ul>` : '<p>Nothing here yet.</p>'}`,
   md: true,
   jsonld: collectionLd('til', 'TILs', tilDesc),
 }), mdDoc({ title: 'TILs', rel: 'til', description: tilDesc,
-  body: `# TILs\n\nSmall fixes from running Linux daily. Each one also lives in the [Linux setup log](/setup/).\n\n${til.map((t) => `- [${t.title}](/til/${t.slug}/) — ${fmtDate(t.date)}`).join('\n')}\n` }));
+  body: `# TILs\n\nSmall fixes from running Linux daily. Each one also lives in the [Linux setup log](/setup/).\n\n${til.length ? til.map((t) => `- [${t.title}](/til/${t.slug}/) — ${fmtDate(t.date)}`).join('\n') : 'Nothing here yet.'}\n` }));
 
 // --- standalone pages -----------------------------------------------------
 // Home is the one page: voice, now, work, writing. The greentext lives in its frontmatter.
@@ -524,10 +525,10 @@ const home = matter(fs.readFileSync(path.join(CONTENT, 'index.md'), 'utf8')).dat
 const vars = {
   latest_posts: topLevel.slice(0, 5).map(postItemHtml).join('\n'),
   greentext: `<div class="greentext">\n${(home.greentext || []).map((l) => `<span>&gt; ${esc(l)}</span>`).join('\n')}\n</div>\n`,
-  til_list: til.map((t) => `- [${t.title}](/til/${t.slug}/) — ${fmtDate(t.date)}`).join('\n'),
+  til_list: til.length ? til.map((t) => `- [${t.title}](/til/${t.slug}/) — ${fmtDate(t.date)}`).join('\n') : 'Nothing here yet.',
 };
 const standaloneDocs = new Map();
-for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects'], ['people.md', 'people'], ['manifesto.md', 'manifesto'], ['case-study-ori.md', 'case-study/ori-talk-server']]) {
+for (const [file, rel] of [['index.md', ''], ['about.md', 'about'], ['now.md', 'now'], ['setup.md', 'setup'], ['offer.md', 'offer'], ['projects.md', 'projects'], ['people.md', 'people'], ['manifesto.md', 'manifesto'], ['case-study-ori.md', 'case-study/ori-talk-server']]) {
   const { data, content } = matter(fs.readFileSync(path.join(CONTENT, file), 'utf8'));
   const md = content.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? `{{${k}}}`);
   const description = data.description || summarize(md);
@@ -615,7 +616,7 @@ ${e.categories.map((t) => `    <category term="${xml(t)}"/>`).join('\n')}
 `);
 
 // --- discovery files: sitemap, robots, llms ------------------------------
-const pages = ['', 'offer', 'projects', 'writing', 'til', 'people', 'about', 'manifesto', 'setup', 'tags', 'case-study/ori-talk-server',
+const pages = ['', 'offer', 'projects', 'writing', 'til', 'people', 'now', 'about', 'manifesto', 'setup', 'tags', 'case-study/ori-talk-server',
   ...[...tagIndex.keys()].map((s) => `tags/${s}`), ...years,
   ...posts.map((p) => `writing/${p.slug}`),
   ...til.map((t) => `til/${t.slug}`), ...[...tilTagIndex.keys()].map((s) => `til/tags/${s}`)];
@@ -658,6 +659,7 @@ ${til.map((t) => `- [${t.title}](${SITE.url}/til/${t.slug}/): ${tilExcerpt(t)}`)
 - [Tags](${SITE.url}/tags/): every topic
 - [Case study: ORI talk server security audit](${SITE.url}/case-study/ori-talk-server/): 11 issues found, high-risk fixed same day, report and runbook handed over
 - [About](${SITE.url}/about/): whoami
+- [Now](${SITE.url}/now/): what I'm working on right now
 - [Linux setup](${SITE.url}/setup/): Fedora 44 with a Hyprland desktop built from parts of Omarchy
 - [Full text of all posts](${SITE.url}/llms-full.txt)
 - [Atom feed](${SITE.url}/feed.xml)

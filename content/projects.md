@@ -5,14 +5,15 @@ description: "Things I've built, with code."
 
 # Projects
 
-### [Nooscope, Open Research Institute](https://github.com/Open-Research-Institute/nooscope) — *Nov 2026 – present* {#nooscope}
+### [Noöscope, Open Research Institute](https://github.com/Open-Research-Institute/nooscope) — *Nov 2026 – present* {#nooscope}
 
-`JavaScript · Node.js · Cloudflare Workers`
+`JavaScript · Node.js · Plain-file store · Static web client`
 
-A toolkit of instruments to visualize and make sense of how ideas spread.
+A modular pipeline for collecting internet discourse into plain-file stores and exploring it through standalone 2D semantic maps and word-count viewers. [Live app](https://openresearchinstitute.org/nooscope/).
 
-- **[Community Archive collector](https://github.com/Open-Research-Institute/nooscope/blob/main/scripts/collect-communityarchive.mjs):** one command pulls every tweet from the last N hours (or from one account) out of the Community Archive, ready for Nooscope to map. Under the hood: a Node CLI that writes the project's posts format, threads replies onto the tweets they answer, and logs every skipped tweet with its reason. First real run: 40 tweets, 34 kept, 0 problems.
-- **[Bring your own backend](https://github.com/Open-Research-Institute/nooscope/tree/main/byo-backend):** anyone can save a dataset and share it by link, while the site itself stays free and static. Under the hood: a three-route HTTP interface (list, get, save) with two reference servers, a Cloudflare Worker on the free plan and a one-file Node server, plus a test that checks any backend against it. Read-only until the owner turns uploads on. Tested live with 13,330 posts from the last 24 hours.
+- **[v0.2 rewrite (`server/`, `client/`, plain-file store)](https://github.com/Open-Research-Institute/nooscope/pull/21):** rebuilt the project into a clean split with no database and no lock-in: a Node CLI (`collect`, `derive`, `serve`, `sync` with SHA-256 verification), a read-only plain-file store (`sources/` and `derived/`), and a static browser client.
+- **Multi-platform collectors:** collects threads and posts from Hacker News, Bluesky, YouTube, [Substack](https://github.com/Open-Research-Institute/nooscope/pull/10), and [X / Community Archive](https://github.com/Open-Research-Institute/nooscope/pull/3), tested live on 13,330 posts.
+- **Docs & CI:** wrote the [embedding-based similarity guide](https://github.com/Open-Research-Institute/nooscope/pull/23) and tightened [deploy CI](https://github.com/Open-Research-Institute/nooscope/pull/24).
 
 ### [Pulsed](https://github.com/breexzed/pulsed) — *Oct 2026 – present* {#pulsed}
 

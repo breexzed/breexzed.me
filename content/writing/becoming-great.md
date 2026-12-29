@@ -1,10 +1,10 @@
 ---
-title: "Becoming Great"
+title: Becoming Great
 date: 2026-12-29
 tags:
   - personal
-status: preview
-excerpt: "Short 1-2 line summary shown on Home and /writing/ (delete this line to auto-use the first paragraph)."
+status: draft
+excerpt: Short 1-2 line summary shown on Home and /writing/ (delete this line to auto-use the first paragraph).
 ---
 
 This post is set to `status: preview`, so it shows up on `http://localhost:8081/writing/becoming-great/` right now, but `npm run build` / Vercel will ignore it until you delete the `status` property (or set it to `published`).

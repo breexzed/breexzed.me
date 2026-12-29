@@ -19,9 +19,9 @@ greentext:
 <div class="bio-row">
 <img class="portrait" src="/assets/portrait-plum.webp" data-dark="/assets/portrait.webp" alt="Breexzed portrait" width="240" height="240">
 <div class="bio-text">
-<p id="notable-things-i-ve-done">Hi, I'm <strong>Breexzed</strong>. I'm a self-taught infrastructure engineer with an otherworldly love for computers, building foundations in Linux systems and observability, with the long-term goal of working on programmable, kernel-native infrastructure. I write programs that watch the machine run from the inside, and rebuild the technologies I find along the way. I also <a href="/offer/">set up, secure and document Linux servers for small teams</a>.</p>
+<p id="notable-things-i-ve-done">Hi, I'm <strong>Breexzed</strong>. I'm a self-taught infrastructure engineer with an otherworldly love for computers. I enjoy writing programs that watch a computer run from the inside, learning by rebuilding from first principles the technologies I find along the way. A cartographer of the machine, some would say, but I'm only an avid witness of digital immanence. In practice, that means systems programming and observability, shipping with boring, proven tools that get real problems solved, fast. I also <a href="/offer/">set up, secure and document Linux servers for small teams</a>.</p>
 <p class="contact-line">For server work, questions, or anything else: <a href="mailto:hello@breexzed.me">hello@breexzed.me</a>.</p>
-<p><a href="/about/">Read more about who I am →</a></p>
+<p>You can read more about <a href="/about/">who I am</a> or <a href="/now/">what I'm doing now</a>.</p>
 </div>
 </div>
 
@@ -32,18 +32,6 @@ greentext:
 </ul>
 
 <p class="seeall"><a href="/writing/">View all posts →</a></p>
-
-## Current work
-
-*Updated Dec 2026.*
-
-- **Dec 2026 — [ORI talk server audit](/case-study/ori-talk-server/):** 11 issues found; the high-risk one fixed the same day. Report and runbook handed over.
-
-- **Nov 2026 — [Nooscope](/#nooscope), Open Research Institute:** the Community Archive collector and a bring-your-own backend, tested live on 13,330 posts.
-
-- **Nov 2026 — ORI grant:** three months of funding to build a federated knowledge system on [Freenet](https://freenet.org/); in progress.
-
-- **Oct 2026 – present — [Pulsed](https://github.com/breexzed/pulsed):** a Linux process monitor in Go, reading from /proc, with CI on every push.
 
 ## Projects {#work}
 
