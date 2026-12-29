@@ -22,7 +22,11 @@ const MIME = {
 };
 
 function build() {
-  const result = spawnSync(process.execPath, [path.join(ROOT, 'build.mjs')], { cwd: ROOT, stdio: 'inherit' });
+  const result = spawnSync(process.execPath, [path.join(ROOT, 'build.mjs')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+    env: { ...process.env, PREVIEW: '1' },
+  });
   return result.status === 0;
 }
 
@@ -74,7 +78,10 @@ if (WATCH) {
   };
   for (const target of WATCH_PATHS) {
     if (fs.statSync(target).isDirectory()) {
-      fs.watch(target, { recursive: true }, rebuild);
+      fs.watch(target, { recursive: true }, (event, changed) => {
+        if (changed && changed.includes('.obsidian')) return;
+        rebuild();
+      });
     } else {
       const dir = path.dirname(target);
       const name = path.basename(target);

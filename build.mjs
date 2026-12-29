@@ -283,6 +283,35 @@ ${article ? `<article>\n${body}\n</article>` : body}
           menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
           document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); } });
         }
+        const tagBar = document.querySelector('.tag-bar[data-live]');
+        if (tagBar) {
+          const pills = [...tagBar.querySelectorAll('.tag-pill')];
+          const groups = [...document.querySelectorAll('.year-group')];
+          const filter = (slug) => {
+            pills.forEach((p) => {
+              const on = p.dataset.tag === slug;
+              p.classList.toggle('is-active', on);
+              if (on) p.setAttribute('aria-current', 'page');
+              else p.removeAttribute('aria-current');
+            });
+            groups.forEach((g) => {
+              let visible = 0;
+              g.querySelectorAll('li[data-tags]').forEach((li) => {
+                const match = !slug || (li.dataset.tags || '').split(',').includes(slug);
+                li.hidden = !match;
+                if (match) visible++;
+              });
+              g.hidden = visible === 0;
+            });
+          };
+          tagBar.addEventListener('click', (e) => {
+            const pill = e.target.closest('.tag-pill');
+            if (!pill || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            filter(pill.dataset.tag || '');
+            try { history.replaceState(null, '', pill.getAttribute('href')); } catch {}
+          });
+        }
       })();
     </script>
 </body>
@@ -318,11 +347,13 @@ function copyDir(src, dst) {
 }
 
 // --- load writing ---------------------------------------------------------
+const PREVIEW = process.env.PREVIEW === '1';
 const posts = fs.readdirSync(path.join(CONTENT, 'writing'))
   .filter((f) => f.endsWith('.md'))
   .map((f) => {
     const { data, content } = matter(fs.readFileSync(path.join(CONTENT, 'writing', f), 'utf8'));
-    if (data.status && data.status !== 'published') return null;
+    const allowed = !data.status || data.status === 'published' || (PREVIEW && data.status === 'preview');
+    if (!allowed) return null;
     const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date || '');
     return { slug: f.replace(/\.md$/, ''), id: data.id, parent: data.parent, data, content, date };
   })
@@ -340,7 +371,7 @@ const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { 
 const tagSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const excerptOf = (p) => p.data.excerpt ? summarize(p.data.excerpt) : summarize(p.content);
 const listTitle = (p) => p.data.list_title || p.data.title;
-const postItemHtml = (p) => `<li><a class="t" href="${url(p)}">${esc(listTitle(p))}</a> <span class="m">${fmtDate(p.date)}</span><span class="x">${esc(excerptOf(p))}</span></li>`;
+const postItemHtml = (p) => `<li data-tags="${(p.data.tags || []).map(tagSlug).join(',')}"><a class="t" href="${url(p)}">${esc(listTitle(p))}</a> <span class="m">${fmtDate(p.date)}</span><span class="x">${esc(excerptOf(p))}</span></li>`;
 const postItem = (p) => `- **[${listTitle(p)}](${url(p)})** — *${fmtDate(p.date)}*`;
 const listMd = (ps) => ps.map(postItem).join('\n\n'); // loose list = <li><p>, as in the reference
 
@@ -403,13 +434,13 @@ for (const p of posts) {
   }), mdDoc({ title: p.data.title, rel: `writing/${p.slug}`, description, date: p.date, updated: p.data.updated ? String(p.data.updated) : '', tags: p.data.tags || [], body: md }));
 }
 
-// archive, grouped by year, with excerpts and a tag filter bar
+// archive, grouped by year, with excerpts and an instant 0ms tag filter bar
 const sortedTags = [...tagIndex].sort((a, b) => b[1].items.length - a[1].items.length || a[0].localeCompare(b[0]));
-const tagBarHtml = (activeSlug = '') => `<div class="tag-bar" aria-label="Filter by tag"><a class="tag-pill${activeSlug ? '' : ' is-active'}" href="/writing/"${activeSlug ? '' : ' aria-current="page"'}>all</a>${sortedTags.map(([slug, { name }]) => `<a class="tag-pill${slug === activeSlug ? ' is-active' : ''}" href="/tags/${slug}/"${slug === activeSlug ? ' aria-current="page"' : ''}>#${esc(name)}</a>`).join('')}</div>\n`;
-let archiveHtml = `<h1>Writing</h1>\n${tagBarHtml()}`;
+const tagBarHtml = (activeSlug = '', live = false) => `<div class="tag-bar"${live ? ' data-live="1"' : ''} aria-label="Filter by tag"><a class="tag-pill${activeSlug ? '' : ' is-active'}" data-tag="" href="/writing/"${activeSlug ? '' : ' aria-current="page"'}>all</a>${sortedTags.map(([slug, { name }]) => `<a class="tag-pill${slug === activeSlug ? ' is-active' : ''}" data-tag="${slug}" href="/tags/${slug}/"${slug === activeSlug ? ' aria-current="page"' : ''}>#${esc(name)}</a>`).join('')}</div>\n`;
+let archiveHtml = `<h1>Writing</h1>\n${tagBarHtml('', true)}`;
 for (const y of years) {
   const yp = topLevel.filter((p) => p.date.startsWith(y));
-  archiveHtml += `<h2 id="${y}">${y}</h2>\n<ul class="sel">\n${yp.map((p) => postItemHtml(p) + childrenOf(p).map(postItemHtml).join('')).join('\n')}\n</ul>\n`;
+  archiveHtml += `<section class="year-group"><h2 id="${y}">${y}</h2>\n<ul class="sel">\n${yp.map((p) => postItemHtml(p) + childrenOf(p).map(postItemHtml).join('')).join('\n')}\n</ul></section>\n`;
 }
 const writingDesc = `Every post by ${SITE.name}, newest first: Linux, Go, infrastructure, and what I learn building them.`;
 write('writing', page({
