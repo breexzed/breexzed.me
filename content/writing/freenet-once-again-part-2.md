@@ -17,9 +17,9 @@ I worked on [collectors](#g-collector) — basically, scrapers that collect publ
 
 ![13,330 Community Archive posts viewed through Noöscope's map lens](/assets/nooscope-ca-map.webp)
 
-But what's the point? Some of you may be wondering. Why do we need to scrape data from these platforms for some bigger purpose other than just consuming it, which can already be done on the platform itself?
+Why do we need to scrape data from these platforms for some bigger purpose other than just consuming it, which can already be done on the platform itself?
 
-My answer to this is fairly simple. For me and the people I've been working on this with, this is one of the ways we get to fight against living in a world we do not consciously participate in steering. An attempt towards collective sense-making within [hyperbolic meme chambers](https://www.breexzed.me/writing/hyperbolic-meme-chambers/).
+For me and the people I've been working on this with, this is one of the ways we get to fight against living in a world we do not consciously participate in steering. An attempt towards collective sense-making within [hyperbolic meme chambers](https://www.breexzed.me/writing/hyperbolic-meme-chambers/).
 
 Working on this made what I meant by states and semantics in Part 1 much more concrete, in ways I never predicted. Noöscope taught me that the output map isn't really the tool — it's what sits underneath that matters: the raw captured discourse in one standard format, the [**shared state**](#g-shared-state). This is what facilitates lenses, which are just different semantics for making sense of the same datasets. What holds the two together is [**provenance**](#g-provenance): knowing where a piece came from, when it was captured, and who put it there, so you don't have to take any view on trust alone. And this turned out to be a very big deal for establishing an observatory.
 
@@ -50,7 +50,7 @@ Without a company in the middle, two obvious questions come up: *who sets the ru
 - A [**contract**](#g-contract) is the shared, public part. It's a small open set of rules that travels with the data itself — defining what a shared space looks like (say, a chat room or a shared dataset) so everyone's computer agrees on updates without a referee. Every peer runs the exact same rules.
 - A [**delegate**](#g-delegate) is your private helper. It never leaves your computer. It holds your personal keys and identity locally (on your own machine) and acts on your behalf (for instance, signing a message so others know it came from you) without ever handing your secrets out to the network or to any page you open.
 
-You don't have to install anything just to see this working. You can test it right in your browser at [try.freenet.org](https://try.freenet.org) (with River, a group chat) — no install needed. The Freenet team runs this public doorway they call a [**gateway**](#g-gateway). A gateway is a peer someone else is hosting so your browser can step onto the network and try real apps right away. It feels closer to a server, though it works differently under the hood.
+You don't have to install anything just to see this working. You can test it right in your browser at [try.freenet.org](https://try.freenet.org) (with River, a group chat). The Freenet team runs this public doorway they call a [**gateway**](#g-gateway). A gateway is a peer someone else is hosting so your browser can step onto the network and try real apps right away. It feels closer to a server, though it works differently under the hood.
 
 A **gateway** is fine for a quick peek, but you're borrowing someone else's peer. If everyone only ever enters through someone else's doorway, we are quietly back to depending on a central host. Running your own **peer** — on your laptop, or on a small machine you control — gives you your own front door. Your computer talks directly to other peers, keeps your own delegate and keys in your hands, and helps keep the shared spaces alive. That's the difference between visiting a shared network and actually helping hold it up.
 
@@ -138,7 +138,7 @@ Once your peer is online, your computer isn't just reading the web through someo
 
 If you got your node running, leave it up when you can, poke around the apps on your dashboard, and get a feel for how it moves.
 
-Because now the bigger picture has ground to stand on. In Part 3, I'll lay out the design for **Noöscope on Freenet** — how every piece from this post fits into one loop: your local [collector](#g-collector) and [delegate](#g-delegate) gathering public discourse and stamping each piece with [provenance](#g-provenance), a shared Freenet [contract](#g-contract) merging everyone's captures into one public pool with no central server or off switch, and stateless [lenses](#g-lens) in your browser letting anyone inspect the shared picture and trace every item back to its source. 
+In Part 3, I'll lay out the design for **Noöscope on Freenet** — how every piece from this post fits into one loop: your local [collector](#g-collector) and [delegate](#g-delegate) gathering public discourse and stamping each piece with [provenance](#g-provenance), a shared Freenet [contract](#g-contract) merging everyone's captures into one public pool with no central server or off switch, and stateless [lenses](#g-lens) in your browser letting anyone inspect the shared picture and trace every item back to its source.
 
 This is what I'll be building over the winter. Enjoy the holiday season, folks — and remember not to live in a world you don't consciously participate in steering.
 

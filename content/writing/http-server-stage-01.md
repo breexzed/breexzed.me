@@ -62,8 +62,6 @@ You're trying to understand:
 
 ---
 
-To do this, you first have to build a program that listens for incoming requests in a loop and sends responses back. That, automatically, is the server.
-
 You create a program that listens for TCP connections on a specified port, accepts connections made to that socket, handles each one, and sends a response back to the caller. You do the handling of the connection yourself.
 
 #### Handling the connection
@@ -78,7 +76,7 @@ It's a stream. Not a message.
 >
 > — Claude
 
-TCP doesn't know messages. It knows only bytes. So we have to build the parser that turns those bytes into meaning, accounting for every issue that could come up in the process — like the 100+50 vs. 30+70+50 split from the elaboration above. The reason is, again, that the connection is a stream with no boundaries. There's only the connection, and whatever is written through it is guaranteed only to be ordered and complete. So every read has to account for what each write actually is — decoding it — and where each write begins and ends. A write to the connection stream, once it's been decoded, can be called a message. While it's still in transit and undecoded, it's just pure bytes.
+TCP doesn't know messages. It knows only bytes. So we have to build the parser that turns those bytes into meaning, accounting for every issue that could come up in the process — like the 100+50 vs. 30+70+50 split from the elaboration above. There's only the connection, and whatever is written through it is guaranteed only to be ordered and complete. So every read has to account for what each write actually is — decoding it — and where each write begins and ends. A write to the connection stream, once it's been decoded, can be called a message. While it's still in transit and undecoded, it's just pure bytes.
 
 #### What shape does a byte take?
 

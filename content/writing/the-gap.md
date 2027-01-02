@@ -22,15 +22,11 @@ Depending on where you are on the internet, your T.P.O.T. can shape how these ad
 
 But furthermore, these technological advancements have turned my reality into something like a movie I would have only ever dreamed of living in, if I had known such things were possible. Some people knew of these things already; I only arrived later. But when I did, it felt like the perfect story, one I would replay in my head again and again. Now it is happening right in front of me, every day, and I can barely keep up. It feels like a dream come true, and I’m excited to see how it continues to unfold, unlocking human prowess that could only ever have been imagined.
 
-I do not apologize for the romanticism I opened this draft with, but I do apologize for making it something you have to deal with. Still, it would not make sense for you to understand anything else I write here if I did not express myself as I truly feel about the subject.
-
-The title of this draft is *The Gap*. But this gap is not the ordinary one people tend to fixate on. That difference might vary depending on the kind of person you are, you reading this now. That is one thing about language and writing, and reality as its extension: it is homomorphic. But we, as entities within it, are not. That is interesting to think about, but it is not the discussion I intend to have with you right now, my friend. Some other time.
+But this gap is not the ordinary one people tend to fixate on. That difference might vary depending on the kind of person you are, you reading this now. That is one thing about language and writing, and reality as its extension: it is homomorphic. But we, as entities within it, are not. That is interesting to think about, but it is not the discussion I intend to have with you right now, my friend. Some other time.
 
 The gap I keep returning to is simple, but its simplicity sits where complexity thrives. That creates the gap itself, because I am only one person, and truth be told, I have stagnated cognitively for most of my life. Cognitive residue from attention-deficit troubles me. I have a hard time reasoning with laser focus, and it costs me. This is my share of the acceleration: decline inside acceleration, a byproduct moving through time.
 
 I embraced the acceleration.
-
-I have embraced this.
 
 > “To love life for the unbounded potential of human being that has revealed itself to us by language and systems built of it, as they—this ‘it’ that we humans work with—has opened my eyes to the difference between knowing and embodied salience, and unironically it begins as position in processes within relationships, and it ends as relationships within processes in position.”
 >
@@ -46,4 +42,4 @@ For if it is not madness, you reader, what would you say you have actually heard
 
 It feels rushed, but it is relieving to express myself and how I particularly feel about this hinge I’ve caught in.
 
-If this seems irreverent, I’m sorry for wasting your time. I also do hope I find help. But if you actually can help me, please reach out @owlcyon.
+I also do hope I find help. But if you actually can help me, please reach out @owlcyon.

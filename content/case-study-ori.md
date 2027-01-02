@@ -8,8 +8,7 @@ description: A security audit of the Open Research Institute's talk server. 11 i
 
 **Organization:** [Open Research Institute](https://openresearchinstitute.org/)  
 **Scope:** security audit of a shared talk server, then fix what the audit found  
-**Time:** one afternoon for the audit; the high-risk issue fixed the same day  
-**Result:** 11 issues found, rated high, medium or low. High-risk issue closed, report and runbook handed over.
+**Time:** one afternoon for the audit; the high-risk issue fixed the same day
 
 ## What the logs showed
 
@@ -28,7 +27,5 @@ The server had been taking SSH guesses from the internet for days. Since 27 Nove
 - `PermitRootLogin no`
 - Admins now log in as their own users and use `sudo`. A stolen key gets a normal user, not root.
 - The full report (11 issues, rated high/medium/low in plain words) and a runbook were handed over so the team can run the server without calling me.
-
-## Read the full write-up
 
 [How I found it: maximum authentication attempts exceeded for root →](/writing/server-audit/)

@@ -20,9 +20,9 @@ children: []
 connects: []
 ---
 
-Everywhere on the internet, I see stories of people using AI to do their work: writing, coding, social media, almost every kind of knowledge work one can think of. I can't speak much about the success these people have found with it. Those who have found success using AI for their work have done so in ways known only to them.
+Everywhere on the internet, I see stories of people using AI to do their work: writing, coding, social media, almost every kind of knowledge work one can think of. I can't speak much about the success these people have found with it.
 
-If you're reading this and you don't buy into the idea of AI, I'm not here to invalidate you. In fact, I agree with you that, to an extent, AI can be dangerous. Outsourcing tasks to AI atrophies cognition. And sure, it's easy to say "just don't use AI," but you cannot just not use a technology like AI. The diagnosis is right, but the prescription is impossible. It's like saying you won't use Windows because it's closed-source software. Of course you won't, but your boss will, and they'll expect you to attend that meeting on Microsoft Teams, so you'd better find a workaround. You can use Proton all you want; you'll still always need an Outlook for other things.
+If you're reading this and you don't buy into the idea of AI, I'm not here to invalidate you. In fact, I agree with you that, to an extent, AI can be dangerous. Outsourcing tasks to AI atrophies cognition. It's easy to say "just don't use AI," but you cannot just not use a technology like AI. The diagnosis is right, but the prescription is impossible. It's like saying you won't use Windows because it's closed-source software. Of course you won't, but your boss will, and they'll expect you to attend that meeting on Microsoft Teams, so you'd better find a workaround.
 
 In truth, AI is good at doing things, and the models advance every day. But I've come to observe that AI is only as helpful as the level of understanding you have of the thing you want it to do.
 
@@ -36,11 +36,11 @@ I used to think you're better off building with AI than learning from it. Maybe 
 
 But this has been the real unlock for me: building and learning are not mutually exclusive. Yes, even with AI in the loop.
 
-I want to have understanding. The [whoami manifesto](/about/) is real. For engineering, software specifically, I chose to build two projects from scratch. One sits up the wire ([httpd](https://github.com/breexzed/httpd-go)), the other touches the metal ([Pulsed](https://github.com/breexzed/pulsed)). This is intentional. But then, I can't seem to find myself doing anything. When someone asks what I've been doing, telling them I've been building something that already exists, and works better than anything I might ever build, is less interesting. I've been there.
+I want to have understanding. The [whoami manifesto](/about/) is real. For engineering, software specifically, I chose to build two projects from scratch. One sits up the wire ([httpd](https://github.com/breexzed/httpd-go)), the other touches the metal ([Pulsed](https://github.com/breexzed/pulsed)). But then, I can't seem to find myself doing anything. When someone asks what I've been doing, telling them I've been building something that already exists, and works better than anything I might ever build, is less interesting. I've been there.
 
-I envy those who've cracked building with AI without deeply ingrained knowledge of the technologies involved. They're not many, and that rarity is important. And it's not as easy as it sounds.
+I envy those who've cracked building with AI without deeply ingrained knowledge of the technologies involved. They're not many, and that rarity is important.
 
-The Linux system is so full of abstractions and code that not even Linus Torvalds knows what every component does. People share an understanding of it, and for those who don't, there's an endless amount of documentation and man pages, so much that you could almost build the system from first principles. And most importantly, there are components deep in the system that follow other components from being a block of code on disk to a running service, tracked as a unit through its whole lifecycle: loaded, active, failed. These two things are very important, and bringing them to building/learning with AI is something every builder/learner should learn from.
+The Linux system is so full of abstractions and code that not even Linus Torvalds knows what every component does. People share an understanding of it, and for those who don't, there's an endless amount of documentation and man pages, so much that you could almost build the system from first principles. And most importantly, there are components deep in the system that follow other components from being a block of code on disk to a running service, tracked as a unit through its whole lifecycle: loaded, active, failed.
 
 This is unlock number two: interfaces and observability matter the most.
 
@@ -76,8 +76,6 @@ I couldn't form a hypothesis because I had never mapped the thing I was building
 
 I told myself that from now on, instead of beating myself up, when I'm not shipping with AI and I want to understand something, I should write about 200 words on the subject before thinking about code, mapping the interface. It doesn't require building. Only once that's solid will building tools to watch the interface run come easily. The documentation layer is how I "know the interface": understanding. And building tools to watch the interface run is how I get understanding++.
 
-I thought about this a lot, and I realized that if I consistently focus on interfaces and observability, I can bypass the surface-level jargon and zoom straight into the architectural truth of how computers work. All I have to ask is: "How do I observe this?" and "How does this interface with that?" That way, I force every concept down to its physical reality: memory, execution, and communication.
+If I consistently focus on interfaces and observability, I can bypass the surface-level jargon and zoom straight into the architectural truth of how computers work. All I have to ask is: "How do I observe this?" and "How does this interface with that?" That way, I force every concept down to its physical reality: memory, execution, and communication.
 
 Whenever I hit a plateau, AI can look into it and give me the interfaces to learn and the observability to look at, so I can solve the immediate problem. I'll do this for every blocker I come across so I don't just hoard knowledge I forget the next day.
-
-And like a good X post once said, when stuck between decisions: when you're young, do the hard thing; otherwise, do what you want.

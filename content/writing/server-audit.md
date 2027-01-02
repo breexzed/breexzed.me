@@ -78,8 +78,6 @@ permitrootlogin yes
 passwordauthentication no
 ```
 
-Well, well, what do we have here.
-
 It turned out `root` can log in over SSH, but only with a private key matching `/root/.ssh/authorized_keys`. Thank God whoever has been trying to access the server didn't have that key, all 750+ of them.
 
 ```console
@@ -98,8 +96,6 @@ breexzed@server:~$ sudo ssh-keygen -lf /root/.ssh/authorized_keys
 
 Yep. That's me. My key would've been the attack vector. For the past few days I'd been logging in directly as `root`. So what changed? Well, root came up 1565 times in my logs in three days. That's no small number. I'd been walking through a door that hundreds of strangers had been trying for days. I needed to get more fierce about security.
 
-There's no doubt about it, logging in as `root` over SSH is one of the smoothest ways to access a server as a system administrator, but it's also one of the smoothest ways an attacker would gain access. They sure would love it.
-
 When dealing with things like these as infra guys we have to be really careful, so I turned it off. I set `PermitRootLogin no`. Omar and I now log in as our own users and use `sudo`. A stolen key now gets a normal user, not root.
 
 ```console
@@ -116,10 +112,6 @@ In 2021, [researchers at Palo Alto Networks' Unit 42](https://unit42.paloaltonet
 
 Having someone look after your infrastructure isn't only about deploys, restarts, updates and the usual "DevOps" stuff. Knowing who can get in, seeing what's happening, and finding out when something breaks before your users do. That's worth taking seriously, whether it's just you or a whole organization.
 
-Up until today, I've logged into a server I help run directly as root, using one SSH key on my laptop. If that laptop had been stolen on my way to school, whoever opened it could have had full control of the server: the app, the data, everything. They could have quietly turned it into one more machine knocking on other people's doors, and nobody would have known. Now I'm the Infra guy here. I knew better. But I just hadn't looked. 
-
 It took one config change to get the door closed. But finding it took an afternoon of looking.
 
-Most people don't know where to look, or what they're looking for. But that's what I offer: I look, I tell you what I found in plain words, I fix it with you, and I leave you a runbook so you're never stuck depending on me. 
-
-So if you've got `maximum authentication attempts exceeded for root` in your logs, you're not under attack. You're just on the internet. The question is whether you know which doors you've left open. If you'd like someone to check, here's how I work: [breexzed.me/offer](https://www.breexzed.me/offer/)
+If you'd like someone to check, here's how I work: [Server work](/offer/).

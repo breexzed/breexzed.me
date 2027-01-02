@@ -8,8 +8,6 @@ description: Linux server audits, hardening, and documentation for small teams.
 
 ![Pixel illustration of a Linux server rack with security lock, shield, and runbook](/assets/server-work.webp)
 
-Hi there, thanks for checking out my work.
-
 I audit, harden, or set up Linux servers from scratch for small teams.
 
 When I'm done, you get a plain-English operating manual so your team can run the server without calling me. Then I hand it back and remove my own access.
@@ -28,9 +26,7 @@ How I work: my own login (never root), every action recorded, and a snapshot bef
 
 - **Dec 2026: ORI talk server audit** ([Open Research Institute](https://openresearchinstitute.org/)). Security audit of a shared talk server. 11 issues found; the high-risk one fixed the same day. Report and runbook handed over. [Case study](/case-study/ori-talk-server/) · [Write-up](/writing/server-audit/).
 
-- **Nov–Dec 2026: Noöscope** (Open Research Institute). Rebuilt into v0.2 (`server/` CLI, static `client/`, and plain-file store with SHA-256 sync), tested live on 13,330 posts. [PR #21](https://github.com/Open-Research-Institute/nooscope/pull/21).
-
-- **Open-source Linux tooling:** [Pulsed](https://github.com/breexzed/pulsed) (Go process monitor from `/proc`) and [svcstat](https://github.com/breexzed/svcstat) (systemd cgroup v2 counters).
+[More projects](/projects/)
 
 ## Rates & contact
 

@@ -23,7 +23,7 @@ I attempted building an HTTP server once before, as part of the [Backend from Fi
 
 The first attempt lives in [httpd-go on GitHub](https://github.com/breexzed/httpd-go).
 
-Later I came across the insights from *On Learning, Finding Projects, and Building Towards a Mind of Gold*, and I have a much clearer picture now of how I want to approach building this. I'm still unclear on a lot of the implementation details, but I plan to use this exact medium — this log — to break through them. I know I can do it. I will overcome every block.
+Later I came across the insights from *On Learning, Finding Projects, and Building Towards a Mind of Gold*, and I have a much clearer picture now of how I want to approach building this. I'm still unclear on a lot of the implementation details, but I plan to use this exact medium — this log — to break through them.
 
 ## Project Overview
 
@@ -33,7 +33,7 @@ I took it to ChatGPT and used some of the prompts from the protocol I'd followed
 
 ### The why, what, and how (task, tool, scope)
 
-I'd already been attempting to build an HTTP server. Then I found the rate-limiting blog, and I wanted to build one at a scale I could actually manage. So I decided — why not use the HTTP server as the base and scale toward the rate limiter, since they sit in the same field? ChatGPT helped me concretize that instinct and gave me the roadmap (and the infographic above) to build:
+Then I found the rate-limiting blog, and I wanted to build one at a scale I could actually manage. So I decided — why not use the HTTP server as the base and scale toward the rate limiter, since they sit in the same field? ChatGPT helped me concretize that instinct and gave me the roadmap (and the infographic above) to build:
 
 > A small HTTP server in Go that starts as a bare process accepting requests, and gradually evolves into a measurable, resilient, concurrent, performance-tested piece of infrastructure.
 

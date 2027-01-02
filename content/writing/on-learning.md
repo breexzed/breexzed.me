@@ -42,7 +42,7 @@ I knew it wouldn't be easy. But I had to do it if I was ever going to become as 
 
 I still used the modern tools alongside it. AI was useful for taking a wall of text and breaking it into something I could hold, helping me see the context an idea was coming from — because most of the time, documentation assumes you already know things you don't. Sometimes that gap was small, just unfamiliar wording around an easy idea. Other times it was a wall I couldn't get through even with AI's help.
 
-That never stopped me. It just meant there was more work in front of me, and I never stopped doing it.
+That never stopped me. It just meant there was more work in front of me.
 
 As time went on, the journey got easier. Now I can find what I need inside messy documentation and put it in context for myself, without needing AI to translate it for me.
 

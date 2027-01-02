@@ -19,9 +19,8 @@ greentext:
 <div class="bio-row">
 <img class="portrait" src="/assets/portrait-plum.webp" data-dark="/assets/portrait.webp" alt="Breexzed portrait" width="240" height="240">
 <div class="bio-text">
-<p id="notable-things-i-ve-done">Hi, I'm <strong>Breexzed</strong>. I'm a self-taught infrastructure engineer with an otherworldly love for computers. I enjoy writing programs that watch a computer run from the inside, learning by rebuilding from first principles the technologies I find along the way. A cartographer of the machine, some would say, but I'm only an avid witness of digital immanence. In practice, that means systems programming and observability, shipping with boring, proven tools that get real problems solved, fast. I also <a href="/offer/">set up, secure and document Linux servers for small teams</a>.</p>
+<p id="notable-things-i-ve-done">Hi, I'm <strong>Breexzed</strong>. I'm a self-taught infrastructure engineer with an otherworldly love for computers. I enjoy writing programs that watch a computer run from the inside, learning by rebuilding from first principles the technologies I find along the way. I also <a href="/offer/">set up, secure and document Linux servers for small teams</a>.</p>
 <p class="contact-line">For server work, questions, or anything else: <a href="mailto:hello@breexzed.me">hello@breexzed.me</a>.</p>
-<p>You can read more about <a href="/about/">who I am</a> or <a href="/now/">what I'm doing now</a>.</p>
 </div>
 </div>
 
